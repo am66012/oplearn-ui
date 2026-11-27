@@ -1,0 +1,83 @@
+import { useQuery } from "@tanstack/react-query";
+import { queryClient } from "@/lib/query-client";
+
+/**
+ * Lesson registry: topic id → loader. Each lesson becomes its own JS chunk,
+ * downloaded only when someone opens it (or hovers its link — see prefetchLesson).
+ * Add new lessons here.
+ */
+const LOADERS = {
+  // AI/ML · Phase 0: role & approach
+  "ml-engineer-role": () => import("./ai-ml-engineer-role"),
+  "ml-lifecycle": () => import("./ai-ml-lifecycle"),
+  "ml-essentials": () => import("./ai-ml-essentials"),
+  "ml-approach": () => import("./ai-ml-approach"),
+  // Types & Collections
+  types: () => import("./python-types"),
+  lists: () => import("./python-lists"),
+  tuples: () => import("./python-tuples"),
+  dicts: () => import("./python-dicts"),
+  sets: () => import("./python-sets"),
+  "time-complexity": () => import("./python-time-complexity"),
+  // Functions & OOP
+  functions: () => import("./python-functions"),
+  closures: () => import("./python-closures"),
+  classes: () => import("./python-classes"),
+  inheritance: () => import("./python-inheritance"),
+  "dunder-methods": () => import("./python-dunder-methods"),
+  exceptions: () => import("./python-exceptions"),
+  "context-managers": () => import("./python-context-managers"),
+  modules: () => import("./python-modules"),
+  // Functional patterns
+  "map-filter-zip": () => import("./python-map-filter-zip"),
+  reduce: () => import("./python-reduce"),
+  generators: () => import("./python-generators"),
+  decorators: () => import("./python-decorators"),
+  "type-hints": () => import("./python-type-hints"),
+  dataclasses: () => import("./python-dataclasses"),
+  // Scientific stack
+  numpy: () => import("./python-numpy"),
+  pandas: () => import("./python-pandas"),
+  "pandas-groupby": () => import("./python-pandas-groupby"),
+  matplotlib: () => import("./python-matplotlib"),
+  "sklearn-api": () => import("./python-sklearn-api"),
+  "eda-project": () => import("./python-eda-project"),
+  // Data Analyst path
+  "analyst-role": () => import("./da-analyst-role"),
+  "sql-basics": () => import("./da-sql-basics"),
+  "sql-aggregation": () => import("./da-sql-aggregation"),
+  "sql-joins": () => import("./da-sql-joins"),
+  "sql-windows": () => import("./da-sql-windows"),
+  "sql-dates": () => import("./da-sql-dates"),
+  "sql-patterns": () => import("./da-sql-patterns"),
+  "metrics-anatomy": () => import("./da-metrics-anatomy"),
+  "product-metrics": () => import("./da-product-metrics"),
+  "metric-diagnosis": () => import("./da-metric-diagnosis"),
+  "stats-descriptive": () => import("./da-stats-descriptive"),
+  "stats-uncertainty": () => import("./da-stats-uncertainty"),
+  "ab-testing": () => import("./da-ab-testing"),
+  "stats-bias": () => import("./da-stats-bias"),
+};
+
+export const hasLesson = (topicId) => topicId in LOADERS;
+export const LESSON_IDS = Object.keys(LOADERS);
+
+const lessonQuery = (topicId) => ({
+  queryKey: ["lesson", topicId],
+  queryFn: () => LOADERS[topicId]().then((m) => m.default),
+  staleTime: Infinity, // content ships with the build — never refetch
+  gcTime: Infinity,
+});
+
+/** React hook: { data: lesson, isPending, isError, refetch } */
+export function useLesson(topicId, { enabled = true } = {}) {
+  return useQuery({ ...lessonQuery(topicId), enabled: enabled && hasLesson(topicId) });
+}
+
+/** Warm the chunk ahead of navigation (link hover / focus). Safe to call repeatedly. */
+export function prefetchLesson(topicId) {
+  if (hasLesson(topicId)) queryClient.prefetchQuery(lessonQuery(topicId));
+}
+
+/** Load a lesson module directly (used by tooling / verification). */
+export const loadLesson = (topicId) => LOADERS[topicId]().then((m) => m.default);

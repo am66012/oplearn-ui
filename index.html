@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" data-theme="theme-1">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OPlearn — learn AI/ML and data analytics by doing</title>
+    <meta name="description" content="OPlearn: interactive learning paths for AI/ML engineers and data analysts. Run Python and SQL in your browser, practise with graded exercises, and prepare for interviews." />
+    <link rel="canonical" href="https://onpointlearn.com/" />
+    <meta property="og:site_name" content="OPlearn" />
+    <meta property="og:title" content="OPlearn — learn AI/ML and data analytics by doing" />
+    <meta property="og:description" content="Interactive, interview-focused learning paths. Every example runs in your browser." />
+    <meta property="og:url" content="https://onpointlearn.com/" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0EA5A4" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230EA5A4'/><text x='16' y='22' font-size='16' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'>O</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("amj-theme-pack") || "theme-1";
+          var m = localStorage.getItem("amj-color-mode");
+          var dark = m ? m === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", t);
+          if (dark) document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

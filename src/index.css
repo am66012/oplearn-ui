@@ -1,0 +1,295 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ───────────────────────── Design tokens (Missoi language) ───────────────────────── */
+@layer base {
+  :root,
+  [data-theme="theme-1"] {
+    --background: 216 33% 97%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 178 82% 36%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 217 79% 57%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 216 33% 97%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 178 68% 47%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 142 71% 45%;
+    --warning: 38 92% 50%;
+    --border: 222 47% 11% / 0.1;
+    --input: 222 47% 11% / 0.1;
+    --ring: 178 82% 36%;
+    --radius: 0.5rem;
+  }
+
+  .dark,
+  .dark[data-theme="theme-1"] {
+    --background: 215 28% 7%;
+    --foreground: 210 40% 96%;
+    --card: 217 33% 10%;
+    --card-foreground: 210 40% 96%;
+    --popover: 217 33% 10%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 178 72% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 217 79% 62%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 217 25% 14%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 178 60% 45%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 142 65% 45%;
+    --warning: 38 92% 55%;
+    --border: 210 40% 96% / 0.1;
+    --input: 210 40% 96% / 0.12;
+    --ring: 178 72% 42%;
+  }
+
+  /* theme-2 Modern Indigo */
+  [data-theme="theme-2"] {
+    --primary: 243 75% 59%;
+    --ring: 243 75% 59%;
+    --secondary: 271 81% 56%;
+    --accent: 250 70% 65%;
+  }
+  .dark[data-theme="theme-2"] {
+    --primary: 243 80% 67%;
+    --ring: 243 80% 67%;
+    --secondary: 271 75% 66%;
+  }
+
+  /* theme-3 Hybrid Teal-Indigo */
+  [data-theme="theme-3"] {
+    --primary: 178 82% 36%;
+    --ring: 178 82% 36%;
+    --secondary: 243 75% 59%;
+    --accent: 243 70% 65%;
+  }
+  .dark[data-theme="theme-3"] {
+    --primary: 178 72% 42%;
+    --ring: 178 72% 42%;
+    --secondary: 243 80% 67%;
+  }
+
+  /* theme-4 Coral Flame #E94F37 */
+  [data-theme="theme-4"] {
+    --primary: 8 80% 56%;
+    --ring: 8 80% 56%;
+    --secondary: 28 85% 52%;
+    --accent: 8 75% 62%;
+  }
+
+  /* theme-5 Olive Grove #606C38 */
+  [data-theme="theme-5"] {
+    --primary: 74 32% 32%;
+    --ring: 74 32% 32%;
+    --secondary: 34 45% 40%;
+    --accent: 74 30% 42%;
+  }
+  .dark[data-theme="theme-5"] {
+    --primary: 74 35% 48%;
+    --ring: 74 35% 48%;
+    --secondary: 34 50% 55%;
+  }
+
+  /* theme-6 Sunset Orange #F79256 */
+  [data-theme="theme-6"] {
+    --primary: 22 91% 60%;
+    --primary-foreground: 222 47% 11%;
+    --ring: 22 91% 60%;
+    --secondary: 345 75% 58%;
+    --accent: 22 85% 65%;
+    --accent-foreground: 222 47% 11%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html,
+  body {
+    @apply bg-background text-foreground;
+  }
+  body {
+    @apply font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+  code, kbd, pre, samp {
+    @apply font-mono;
+  }
+  /* Shell owns scroll — lock document scroll when present */
+  html:has([data-app-shell="true"]),
+  body:has([data-app-shell="true"]) {
+    overflow: hidden;
+    height: 100%;
+  }
+}
+
+@layer utilities {
+  .scrollbar-theme {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted-foreground) / 0.3) transparent;
+  }
+  .scrollbar-theme::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-theme::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.3);
+    border-radius: 9999px;
+  }
+  .scrollbar-theme::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* inline code chip used in lesson prose */
+.prose-code {
+  @apply rounded-sm bg-muted px-1.5 py-0.5 font-mono text-[0.85em] text-foreground ring-1 ring-border;
+}
+
+/* CodeMirror shell — colors come from tokens */
+.cm-amj .cm-editor {
+  background: transparent;
+  font-size: 13px;
+}
+.cm-amj .cm-editor.cm-focused {
+  outline: none;
+}
+.cm-amj .cm-scroller {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  line-height: 1.6;
+}
+.cm-amj .cm-gutters {
+  background: transparent;
+  border-right: 1px solid hsl(var(--border));
+  color: hsl(var(--muted-foreground) / 0.6);
+}
+.cm-amj .cm-activeLineGutter,
+.cm-amj .cm-activeLine {
+  background: hsl(var(--primary) / 0.06);
+}
+.cm-amj .cm-cursor {
+  border-left-color: hsl(var(--primary));
+}
+.cm-amj .cm-selectionBackground,
+.cm-amj .cm-focused .cm-selectionBackground,
+.cm-amj ::selection {
+  background: hsl(var(--primary) / 0.2) !important;
+}
+.cm-amj .cm-matchingBracket {
+  background: hsl(var(--primary) / 0.15);
+  outline: none;
+}
+
+/* Inline illustrations: accent colors follow the active theme */
+.illustration .illu-primary {
+  fill: hsl(var(--primary));
+}
+.illustration .illu-secondary {
+  fill: hsl(var(--secondary));
+}
+
+/* Hover shift: --mx / --my (-1…1) are set from the pointer position in illustration.jsx */
+.illu-interactive {
+  --mx: 0;
+  --my: 0;
+  perspective: 900px;
+}
+.illu-interactive svg {
+  transform: translate3d(calc(var(--mx) * 8px), calc(var(--my) * 6px), 0) rotateY(calc(var(--mx) * 5deg)) rotateX(calc(var(--my) * -4deg));
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+/* accent shapes move further than the rest → a layered, parallax feel.
+   `translate` composes with each path's own transform attribute instead of replacing it. */
+.illu-interactive .illu-primary,
+.illu-interactive .illu-secondary {
+  translate: calc(var(--mx) * 9px) calc(var(--my) * 7px);
+  transition: translate 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* gentle idle float (hero) */
+@keyframes illu-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.illu-float {
+  animation: illu-float 6s ease-in-out infinite;
+}
+
+/* small, consistent hover lift for cards */
+.hover-lift {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px -12px hsl(var(--foreground) / 0.18);
+  border-color: hsl(var(--primary) / 0.35);
+}
+
+/* the rotated highlight chip in the hero headline */
+@keyframes chip-pop {
+  0% {
+    opacity: 0;
+    transform: rotate(-12deg) scale(0.6);
+  }
+  70% {
+    opacity: 1;
+    transform: rotate(1deg) scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-2deg) scale(1);
+  }
+}
+.chip-pop {
+  display: inline-block;
+  animation: chip-pop 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .illu-float,
+  .chip-pop {
+    animation: none;
+  }
+  .chip-pop {
+    transform: rotate(-2deg);
+  }
+  .illu-interactive svg,
+  .illu-interactive .illu-primary,
+  .illu-interactive .illu-secondary {
+    transform: none;
+    translate: none;
+    transition: none;
+  }
+  .hover-lift,
+  .hover-lift:hover {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Marketing pages scroll the document normally (no app shell) */
+.marketing-page {
+  scroll-behavior: smooth;
+}
