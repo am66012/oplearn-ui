@@ -68,7 +68,7 @@ function useActiveSection(ids) {
 
 const scrollToSection = (id) => document.getElementById(`section-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
 
-function LessonToc({ lesson, topic, active, onPractice }) {
+function LessonToc({ lesson, topic, active, onPractice, showPractice = true }) {
   return (
     <div className="sticky top-0 space-y-4">
       <div className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/80">On this page</div>
@@ -91,9 +91,11 @@ function LessonToc({ lesson, topic, active, onPractice }) {
           );
         })}
       </nav>
-      <Button variant="outline" size="sm" className="w-full" onClick={onPractice}>
-        <Target className="h-4 w-4" /> Go to practice
-      </Button>
+      {showPractice && (
+        <Button variant="outline" size="sm" className="w-full" onClick={onPractice}>
+          <Target className="h-4 w-4" /> Go to practice
+        </Button>
+      )}
     </div>
   );
 }
@@ -153,7 +155,10 @@ function LessonLoadError({ onRetry }) {
 
 function Lesson({ phase, group, lesson }) {
   const [params, setParams] = useSearchParams();
-  const tab = params.get("tab") || "learn";
+  // guide pages (offline milestones) have no graded exercises → no Practice tab
+  const isGuide = lesson.exercises.length === 0;
+  const requested = params.get("tab") || "learn";
+  const tab = isGuide && requested === "practice" ? "learn" : requested;
   const setTab = useCallback((t) => setParams(t === "learn" ? {} : { tab: t }, { replace: true }), [setParams]);
   const { topic, mark, touch } = useTopicProgress(lesson.id);
   const pythonStatus = usePythonStatus(true);
@@ -227,7 +232,11 @@ function Lesson({ phase, group, lesson }) {
         <Card className="lg:col-span-2">
           <CardHeader className="pb-3">
             <CardTitle className="text-base">What you'll be able to do</CardTitle>
-            <CardDescription>Everything here runs live — edit any code block and press Run. No setup.</CardDescription>
+            <CardDescription>
+              {isGuide
+                ? "A milestone you complete in your own notebook or on a practice site. Use the checklists and tips, and mark each section done as you finish it."
+                : "Everything here runs live — edit any code block and press Run. No setup."}
+            </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <ul className="grid gap-2 sm:grid-cols-2">
@@ -267,9 +276,9 @@ function Lesson({ phase, group, lesson }) {
                 </div>
               </div>
               <div className="rounded-md bg-muted px-3 py-2 ring-1 ring-border">
-                <div className="text-xs text-muted-foreground">Exercises</div>
+                <div className="text-xs text-muted-foreground">{isGuide ? "Type" : "Exercises"}</div>
                 <div className="font-semibold tabular-nums">
-                  {exercisesDone}/{lesson.exercises.length}
+                  {isGuide ? "Milestone" : `${exercisesDone}/${lesson.exercises.length}`}
                 </div>
               </div>
             </div>
@@ -283,12 +292,14 @@ function Lesson({ phase, group, lesson }) {
             <TabsTrigger value="learn" data-testid="tab-learn">
               <BookOpenText className="h-4 w-4" /> Learn
             </TabsTrigger>
-            <TabsTrigger value="practice" data-testid="tab-practice">
-              <Code className="h-4 w-4" /> Practice
-              <span className="rounded-sm bg-primary/10 px-1 text-[10px] tabular-nums text-primary">
-                {exercisesDone}/{lesson.exercises.length}
-              </span>
-            </TabsTrigger>
+            {!isGuide && (
+              <TabsTrigger value="practice" data-testid="tab-practice">
+                <Code className="h-4 w-4" /> Practice
+                <span className="rounded-sm bg-primary/10 px-1 text-[10px] tabular-nums text-primary">
+                  {exercisesDone}/{lesson.exercises.length}
+                </span>
+              </TabsTrigger>
+            )}
             <TabsTrigger value="interview" data-testid="tab-interview">
               <UserSound className="h-4 w-4" /> Interview
             </TabsTrigger>
@@ -322,6 +333,21 @@ function Lesson({ phase, group, lesson }) {
                   />
                 );
               })}
+              {isGuide ? (
+                <Card className="border-primary/30 bg-primary/5" data-testid="milestone-footer">
+                  <CardContent className="flex flex-wrap items-center justify-between gap-4 p-6">
+                    <div>
+                      <div className="font-heading text-lg font-semibold">Finished this milestone?</div>
+                      <p className="text-sm text-muted-foreground">
+                        Mark each section done as you complete it — your progress here counts toward the phase. Then review the Interview tab.
+                      </p>
+                    </div>
+                    <Button variant="outline" onClick={() => setTab("interview")}>
+                      Interview questions <ArrowRight className="h-4 w-4" />
+                    </Button>
+                  </CardContent>
+                </Card>
+              ) : (
               <Card className="border-primary/30 bg-primary/5">
                 <CardContent className="flex flex-wrap items-center justify-between gap-4 p-6">
                   <div>
@@ -335,9 +361,10 @@ function Lesson({ phase, group, lesson }) {
                   </Button>
                 </CardContent>
               </Card>
+              )}
             </div>
             <aside className="hidden xl:block">
-              <LessonToc lesson={lesson} topic={topic} active={active} onPractice={goPractice} />
+              <LessonToc lesson={lesson} topic={topic} active={active} onPractice={goPractice} showPractice={!isGuide} />
             </aside>
           </div>
         </TabsContent>

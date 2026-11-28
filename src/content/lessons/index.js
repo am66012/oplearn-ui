@@ -39,8 +39,30 @@ const LOADERS = {
   numpy: () => import("./python-numpy"),
   pandas: () => import("./python-pandas"),
   "pandas-groupby": () => import("./python-pandas-groupby"),
-  matplotlib: () => import("./python-matplotlib"),
-  "sklearn-api": () => import("./python-sklearn-api"),
+  // Plotting
+  "mpl-plots": () => import("./python-mpl-plots"),
+  "mpl-subplots": () => import("./python-mpl-subplots"),
+  "seaborn-plots": () => import("./python-seaborn"),
+  // scikit-learn API
+  "sklearn-estimators": () => import("./python-sklearn-estimators"),
+  "sklearn-splitting": () => import("./python-sklearn-splitting"),
+  "sklearn-preprocessing": () => import("./python-sklearn-preprocessing"),
+  "sklearn-pipeline": () => import("./python-sklearn-pipeline"),
+  "sklearn-column-transformer": () => import("./python-sklearn-column-transformer"),
+  "sklearn-metrics": () => import("./python-sklearn-metrics"),
+  // Practice milestones (guides, no graded exercises)
+  "milestone-coding": () => import("./milestone-coding"),
+  "milestone-pandas-sql": () => import("./milestone-pandas-sql"),
+  "milestone-eda": () => import("./milestone-eda"),
+  // Phase 2 · Linear algebra
+  "la-vectors": () => import("./la-vectors"),
+  "la-matrices": () => import("./la-matrices"),
+  "la-dot-product": () => import("./la-dot-product"),
+  "la-matrix-multiplication": () => import("./la-matrix-multiplication"),
+  "la-rank-inverse": () => import("./la-rank-inverse"),
+  "la-orthogonality": () => import("./la-orthogonality"),
+  "la-eigen-pca": () => import("./la-eigen-pca"),
+  "la-norms": () => import("./la-norms"),
   "eda-project": () => import("./python-eda-project"),
   // Data Analyst path
   "analyst-role": () => import("./da-analyst-role"),

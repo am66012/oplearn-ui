@@ -1,5 +1,6 @@
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { CaretDoubleLeft, CaretDoubleRight, CheckCircle, CloudArrowUp, House, LockKey, LockSimple, MapTrifold, Signpost } from "@phosphor-icons/react";
+import { CaretDoubleLeft, CaretDoubleRight, CaretDown, CheckCircle, CloudArrowUp, House, LockKey, LockSimple, MapTrifold } from "@phosphor-icons/react";
 import { dashboardPath, phasesFor, roadmapPath, topicPath } from "@/content/curriculum";
 import { pathById } from "@/content/paths";
 import { useActivePathId } from "@/lib/active-path";
@@ -91,6 +92,118 @@ function TopicItem({ phaseId, topic, onNavigate, done, gated }) {
   );
 }
 
+function PhaseSection({ phase, progress, isGuest, inPhase, onNavigate, isOpen, toggle }) {
+  const PhaseIcon = phase.icon;
+  const open = isOpen(phase.id, inPhase);
+  const ready = phase.groups.flatMap((g) => g.topics).filter((t) => t.status === "ready");
+  const done = ready.filter((t) => topicCompletion(progress[t.id]) === 100).length;
+  const regionId = `phase-${phase.id}`;
+  return (
+    <div className="pt-3">
+      <button
+        type="button"
+        onClick={() => toggle(phase.id, open)}
+        aria-expanded={open}
+        aria-controls={regionId}
+        data-testid={`phase-toggle-${phase.id}`}
+        className={cn(
+          "group flex w-full items-center gap-2 rounded-md px-3 py-1.5 text-left transition-colors hover:bg-muted",
+          inPhase && "text-primary"
+        )}
+      >
+        <span className="min-w-0 flex-1">
+          <span className="block text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/80">Phase {phase.number}</span>
+          <span className={cn("block truncate text-[13px] font-semibold", inPhase ? "text-primary" : "text-foreground")}>{phase.title}</span>
+        </span>
+        {ready.length > 0 && (
+          <span className="shrink-0 text-[10px] tabular-nums text-muted-foreground" title="Lessons completed">
+            {done}/{ready.length}
+          </span>
+        )}
+        <CaretDown className={cn("h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform", !open && "-rotate-90")} />
+      </button>
+      {open && (
+        <div id={regionId} className="mt-1 space-y-1">
+          {phase.groups.map((group) => {
+            const gKey = `${phase.id}::${group.title}`;
+            const gOpen = isOpen(gKey, true);
+            return (
+              <div key={group.title} className="space-y-0.5">
+                <button
+                  type="button"
+                  onClick={() => toggle(gKey, gOpen)}
+                  aria-expanded={gOpen}
+                  data-testid={`group-toggle-${phase.id}-${group.title}`}
+                  className="flex h-8 w-full items-center gap-3 rounded-md px-3 text-left text-sm font-medium text-foreground transition-colors hover:bg-muted"
+                >
+                  <PhaseIcon className="h-5 w-5 shrink-0 text-muted-foreground" />
+                  <span className="flex-1 truncate">{group.title}</span>
+                  <CaretDown className={cn("h-3 w-3 shrink-0 text-muted-foreground transition-transform", !gOpen && "-rotate-90")} />
+                </button>
+                {gOpen &&
+                  group.topics.map((topic) => (
+                    <TopicItem
+                      key={topic.id}
+                      phaseId={phase.id}
+                      topic={topic}
+                      onNavigate={onNavigate}
+                      done={topicCompletion(progress[topic.id])}
+                      gated={isGuest && !isFreeTopic(phase.id, topic.id)}
+                    />
+                  ))}
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
+const OPEN_KEY = "amj-sidebar-open";
+
+/** Which phases / modules are expanded. Per-browser convenience; the current lesson's phase and module always open. */
+function useOpenSections(pathname, phases) {
+  const [open, setOpen] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem(OPEN_KEY)) || {};
+    } catch {
+      return {};
+    }
+  });
+
+  // auto-expand the phase and module that contain the current lesson — only when you navigate,
+  // so you can still collapse the phase you're in
+  const lastPath = useRef(null);
+  useEffect(() => {
+    if (lastPath.current === pathname) return;
+    lastPath.current = pathname;
+    for (const phase of phases) {
+      if (!pathname.startsWith(`/learn/${phase.id}/`)) continue;
+      const topicId = pathname.split("/")[3];
+      const group = phase.groups.find((g) => g.topics.some((t) => t.id === topicId));
+      setOpen((o) => {
+        const gKey = group ? `${phase.id}::${group.title}` : null;
+        if (o[phase.id] !== false && (!gKey || o[gKey] !== false)) return o;
+        return { ...o, [phase.id]: true, ...(gKey ? { [gKey]: true } : {}) };
+      });
+    }
+  }, [pathname, phases]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(OPEN_KEY, JSON.stringify(open));
+    } catch {
+      /* ignore */
+    }
+  }, [open]);
+
+  // default: a phase is open only when you're inside it; modules default open once their phase is open
+  const isOpen = useCallback((key, fallback) => (key in open ? open[key] : fallback), [open]);
+  const toggle = useCallback((key, current) => setOpen((o) => ({ ...o, [key]: !current })), []);
+  return { isOpen, toggle };
+}
+
 export function Sidebar({ collapsed = false, onToggleCollapse, onNavigate, className }) {
   const progress = useProgress();
   const { user, accountsEnabled } = useAuth();
@@ -100,6 +213,7 @@ export function Sidebar({ collapsed = false, onToggleCollapse, onNavigate, class
   const path = pathById(pathId);
   // phases that have topics; empty "coming later" phases live on the roadmap page
   const phases = phasesFor(pathId).filter((p) => p.groups.length);
+  const { isOpen, toggle } = useOpenSections(pathname, phases);
 
   return (
     <div className={cn("flex h-full flex-col bg-card", className)} data-testid="sidebar">
@@ -128,7 +242,6 @@ export function Sidebar({ collapsed = false, onToggleCollapse, onNavigate, class
         <div className="space-y-0.5">
           <TopItem to={dashboardPath(pathId)} end icon={House} label="Home" collapsed={collapsed} onNavigate={onNavigate} />
           <TopItem to={roadmapPath(pathId)} icon={MapTrifold} label="Roadmap" collapsed={collapsed} onNavigate={onNavigate} />
-          <TopItem to="/paths" icon={Signpost} label="All paths" collapsed={collapsed} onNavigate={onNavigate} />
         </div>
 
         {phases.map((phase) => {
@@ -137,9 +250,7 @@ export function Sidebar({ collapsed = false, onToggleCollapse, onNavigate, class
           const inPhase = pathname.startsWith(`/learn/${phase.id}/`);
           return (
             <div key={phase.id}>
-              <GroupLabel collapsed={collapsed}>
-                Phase {phase.number} · {phase.title}
-              </GroupLabel>
+              {collapsed && <GroupLabel collapsed />}
               {collapsed ? (
                 <Tooltip>
                   <TooltipTrigger asChild>
@@ -156,26 +267,15 @@ export function Sidebar({ collapsed = false, onToggleCollapse, onNavigate, class
                   <TooltipContent side="right">{phase.title}</TooltipContent>
                 </Tooltip>
               ) : (
-                <div className="space-y-3">
-                  {phase.groups.map((group) => (
-                    <div key={group.title} className="space-y-0.5">
-                      <div className="flex h-8 items-center gap-3 px-3 text-sm font-medium text-foreground">
-                        <PhaseIcon className="h-5 w-5 text-muted-foreground" />
-                        <span className="truncate">{group.title}</span>
-                      </div>
-                      {group.topics.map((topic) => (
-                        <TopicItem
-                          key={topic.id}
-                          phaseId={phase.id}
-                          topic={topic}
-                          onNavigate={onNavigate}
-                          done={topicCompletion(progress[topic.id])}
-                          gated={isGuest && !isFreeTopic(phase.id, topic.id)}
-                        />
-                      ))}
-                    </div>
-                  ))}
-                </div>
+                <PhaseSection
+                  phase={phase}
+                  progress={progress}
+                  isGuest={isGuest}
+                  inPhase={inPhase}
+                  onNavigate={onNavigate}
+                  isOpen={isOpen}
+                  toggle={toggle}
+                />
               )}
             </div>
           );
