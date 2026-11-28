@@ -22,7 +22,7 @@ export function LockedLesson({ phase, group, topic }) {
   const several = (FREE_MODULES[phase.pathId] ?? []).length > 1;
 
   return (
-    <div className="relative mx-auto max-w-6xl" data-testid="locked-lesson">
+    <div className="oplearn-gated relative mx-auto max-w-6xl" data-testid="locked-lesson">
       {/* blurred preview (decorative) */}
       <div className="pointer-events-none select-none space-y-6 blur-[3px]" aria-hidden="true">
         <PageTitle icon={BookOpenText} title={topic.title} subtitle={`Phase ${phase.number} · ${phase.title} · ${group?.title ?? ""}`} />

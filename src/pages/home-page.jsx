@@ -12,6 +12,8 @@ import { isFreeTopic, useIsGuest } from "@/lib/access";
 import { lastPathId } from "@/lib/active-path";
 import { topicCompletion, topicExercises, useProgress } from "@/lib/progress";
 import { cn } from "@/lib/utils";
+import { seoPath } from "@/lib/seo";
+import { useSeo } from "@/lib/use-seo";
 
 const HERO = {
   "ai-ml": { title: "Learn AI/ML, hands-on", subtitle: "From Python basics to training your own models — every example runs right here in your browser." },
@@ -55,6 +57,7 @@ export function HomePage() {
   const { pathId } = useParams();
   const progress = useProgress();
   const isGuest = useIsGuest();
+  useSeo(seoPath(pathId));
   if (!CURRICULA[pathId]) return <Navigate to="/paths" replace />;
 
   const path = pathById(pathId);

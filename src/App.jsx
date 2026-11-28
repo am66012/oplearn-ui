@@ -7,14 +7,10 @@ import { MotionConfig } from "framer-motion";
 import { ThemeProvider, useTheme } from "@/providers/theme-provider";
 import { AuthProvider } from "@/providers/auth-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { AppShell } from "@/components/layout/app-shell";
 import { MarketingLayout } from "@/components/layout/marketing-layout";
 import { GuestUnloadGuard } from "@/components/guest-unload-guard";
 import { LandingPage } from "@/pages/landing-page";
 import { PathsPage } from "@/pages/paths-page";
-import { DashboardRedirect, HomePage } from "@/pages/home-page";
-import { RoadmapPage, RoadmapRedirect } from "@/pages/roadmap-page";
-import { NotFound } from "@/pages/not-found";
 
 // The lesson page pulls in the code editor + all lab widgets — load it only when a lesson is opened.
 const LessonPage = lazy(() => import("@/pages/lesson-page").then((m) => ({ default: m.LessonPage })));
@@ -30,17 +26,18 @@ const router = createBrowserRouter([
     ],
   },
   {
-    // the learning app: sidebar + header shell
-    element: <AppShell />,
+    // the learning app: sidebar + header shell. Loaded on demand (route.lazy) so the landing page —
+    // the main entry from search — doesn't download the app screens. Good for page speed / SEO.
+    lazy: async () => ({ Component: (await import("@/components/layout/app-shell")).AppShell }),
     children: [
-      { path: "/path/:pathId", element: <HomePage /> },
-      { path: "/path/:pathId/roadmap", element: <RoadmapPage /> },
-      { path: "/dashboard", element: <DashboardRedirect /> },
-      { path: "/roadmap", element: <RoadmapRedirect /> },
+      { path: "/path/:pathId", lazy: async () => ({ Component: (await import("@/pages/home-page")).HomePage }) },
+      { path: "/path/:pathId/roadmap", lazy: async () => ({ Component: (await import("@/pages/roadmap-page")).RoadmapPage }) },
+      { path: "/dashboard", lazy: async () => ({ Component: (await import("@/pages/home-page")).DashboardRedirect }) },
+      { path: "/roadmap", lazy: async () => ({ Component: (await import("@/pages/roadmap-page")).RoadmapRedirect }) },
       { path: "/learn/:phaseId/:topicId", element: <LessonPage /> },
       { path: "/login", element: <AuthPage mode="login" /> },
       { path: "/register", element: <AuthPage mode="register" /> },
-      { path: "*", element: <NotFound /> },
+      { path: "*", lazy: async () => ({ Component: (await import("@/pages/not-found")).NotFound }) },
     ],
   },
 ]);

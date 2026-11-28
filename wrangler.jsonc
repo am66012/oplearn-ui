@@ -1,0 +1,16 @@
+// Cloudflare Workers deploy for the static OPlearn UI (built + prerendered into dist/ by `npm run build`).
+// "name" must match the Worker/project name in the Cloudflare dashboard.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "oplearn-ui",
+  "compatibility_date": "2026-11-01",
+  "main": "worker/index.js",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // /learn/x/y serves dist/learn/x/y/index.html with no redirect, matching the canonical URLs
+    "html_handling": "drop-trailing-slash",
+    // unmatched paths go to worker/index.js, which serves the neutral app shell
+    "not_found_handling": "none"
+  }
+}

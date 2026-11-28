@@ -2,8 +2,11 @@ import { Link } from "react-router-dom";
 import { Compass, House } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { seoNoindex } from "@/lib/seo";
+import { useSeo } from "@/lib/use-seo";
 
 export function NotFound() {
+  useSeo(seoNoindex(window.location.pathname, "Page not found"));
   return (
     <div className="mx-auto max-w-xl pt-10" data-testid="not-found-page">
       <Card>

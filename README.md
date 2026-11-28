@@ -6,6 +6,8 @@
 cd AMJ-UI
 npm install
 npm run dev        # http://localhost:5173 (proxies /api → AMJ-CORE on :4000)
+npm run build      # vite build + SEO prerender (dist/)
+npm run preview    # serve dist/ like production on :4173
 ```
 
 Run AMJ-CORE too if you want accounts; without it the app works in guest mode.
@@ -101,3 +103,45 @@ Illustrations are unDraw SVGs in `src/assets/illustrations/`, inlined by `src/co
 - Serve the UI and the API from the same site (e.g. the API under `/api`), so the session cookie stays first-party.
 - `index.html` already sets the canonical URL and Open Graph tags for `https://onpointlearn.com/`.
 - Browser storage keys (`amj-…`) and the session cookie name are unchanged by the rename, so existing progress and sign-ins keep working.
+
+## SEO
+
+The app is client-rendered, so `npm run build` adds a prerender step (`scripts/prerender.mjs`) that gives search engines and link previews real HTML for every public URL.
+
+| What | Where |
+| --- | --- |
+| Titles, descriptions, canonical URLs, structured data (one source of truth) | `src/lib/seo.js` |
+| Applying them to `<head>` while navigating | `src/lib/use-seo.js` (`useSeo`) in each page |
+| Site name, URL, default description, FAQ | `src/content/site.js` |
+| Static HTML per route, `sitemap.xml`, `robots.txt` | `scripts/prerender.mjs` → `dist/` |
+| Social share image and logo | `public/og-image.png` (1200×630), `public/logo.png` |
+
+- **Per route:** `/`, `/paths`, `/path/<id>`, `/path/<id>/roadmap` and every ready lesson get `dist/<route>/index.html` with their own `<title>`, description, canonical, Open Graph/Twitter tags and JSON-LD (`Organization`, `WebSite`, `FAQPage`, `Course`, `LearningResource`, `BreadcrumbList`, `ItemList`). The page content (headings, outcomes, section text, internal links) sits inside `#root`; React replaces it on load.
+- **Shared lessons** (e.g. pandas in both paths) have one canonical URL (the first path that contains them); only canonical URLs go into the sitemap.
+- **Locked lessons** are marked as free-with-registration content (`isAccessibleForFree: false` + `cssSelector: ".oplearn-gated"`), Google's documented markup for sign-in walls, so they can rank without being treated as cloaking.
+- **Not indexed:** `/login`, `/register`, 404s and "coming soon" lessons (`noindex, follow`).
+- After adding lessons, just rebuild — the sitemap and pages are generated from `curriculum.js` and the lesson files.
+
+### Hosting rules
+
+Serve `dist/<path>/index.html` for a path when it exists, and `dist/app-shell.html` (not `index.html`, which is the landing page) for any other client route.
+
+**Cloudflare Workers (current setup):** `wrangler.jsonc` serves `dist/` as static assets with `html_handling: "drop-trailing-slash"` (so `/learn/x/y` maps to `dist/learn/x/y/index.html` with no redirect), and `worker/index.js` returns the app shell for anything that isn't a file. In the dashboard: build command `npm run build`, deploy command `npx wrangler deploy`. The `name` in `wrangler.jsonc` must match the Worker's name. Test locally with `npx wrangler dev`.
+
+Other hosts:
+
+```text
+# nginx
+location / { try_files $uri $uri/index.html /app-shell.html; }
+```
+
+Serve the API under `/api` on the same domain. Use HTTPS, and redirect `www.onpointlearn.com` → `onpointlearn.com` (or the reverse — just pick one, matching `SITE.url`).
+
+### Launch checklist (needs you)
+
+1. **Google Search Console** — add the `onpointlearn.com` domain property (DNS TXT record), then submit `https://onpointlearn.com/sitemap.xml`. Use *URL inspection* on the home page and one lesson to confirm Google sees the content.
+2. **Bing Webmaster Tools** — import the site from Search Console (also covers DuckDuckGo/Yahoo).
+3. **Check rich results** — run a lesson and the home page through Google's Rich Results Test and the Schema.org validator.
+4. **Check link previews** — paste the URL into LinkedIn's Post Inspector / WhatsApp to see the share card.
+5. **Earn links** — share the free paths where learners are (Reddit r/learnmachinelearning, r/datascience, LinkedIn, dev.to articles that link to specific lessons). Rankings for competitive terms like "learn machine learning" depend mostly on links and engagement, which only real usage builds.
+6. **Watch Search Console** weekly: which queries show the site, which lessons get impressions but few clicks (improve their titles/descriptions in `src/lib/seo.js`).

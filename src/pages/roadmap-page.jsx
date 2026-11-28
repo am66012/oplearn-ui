@@ -12,6 +12,8 @@ import { lastPathId } from "@/lib/active-path";
 import { BackToPaths } from "@/pages/home-page";
 import { topicCompletion, useProgress } from "@/lib/progress";
 import { cn } from "@/lib/utils";
+import { seoRoadmap } from "@/lib/seo";
+import { useSeo } from "@/lib/use-seo";
 
 const SUBTITLE = {
   "ai-ml": "12 phases from Python to interview-ready. Balanced pace: ~6 months at 12–15 hrs/week.",
@@ -28,6 +30,7 @@ export function RoadmapPage() {
   const { pathId } = useParams();
   const progress = useProgress();
   const { hash } = useLocation();
+  useSeo(seoRoadmap(pathId));
 
   useEffect(() => {
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "smooth", block: "start" });

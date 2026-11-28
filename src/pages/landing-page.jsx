@@ -21,6 +21,9 @@ import { Illustration } from "@/components/illustration";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { PATHS } from "@/content/paths";
 import { cn } from "@/lib/utils";
+import { FAQ } from "@/content/site";
+import { seoLanding } from "@/lib/seo";
+import { useSeo } from "@/lib/use-seo";
 
 const aiPath = PATHS.find((p) => p.id === "ai-ml");
 
@@ -49,13 +52,6 @@ const OUTCOMES = [
   "Answer ML system design and behavioral questions with structure",
 ];
 
-const FAQ = [
-  { q: "Do I need to install anything?", a: "No. Code runs in your browser using a WebAssembly build of Python. Libraries like NumPy, pandas and scikit-learn download automatically the first time a lesson uses them, then they're cached." },
-  { q: "Can I try it before signing up?", a: "Yes. The first module of every live path is open to everyone. Create an account to unlock the rest of the path and save your progress." },
-  { q: "What happens to my progress if I don't sign in?", a: "Guest progress lives only in the current browser tab and is lost when you close it. Sign in and it's saved to your account — anything you did as a guest is carried over." },
-  { q: "Which learning paths are available?", a: "The AI/ML Engineer and Data Analyst paths are live and growing. MERN Stack Developer and DevOps Engineer paths are being prepared." },
-  { q: "Who is this for?", a: "Developers and career-switchers preparing for technical roles — for example, an experienced web developer moving into ML engineering — who want structure, practice and interview readiness in one place." },
-];
 
 function SectionHeader({ eyebrow, title, highlight, subtitle, center }) {
   return (
@@ -70,6 +66,7 @@ function SectionHeader({ eyebrow, title, highlight, subtitle, center }) {
 }
 
 export function LandingPage() {
+  useSeo(seoLanding());
   return (
     <div data-testid="landing-page">
       {/* Hero */}
@@ -82,14 +79,14 @@ export function LandingPage() {
             </Badge>
             </StaggerItem>
             <StaggerItem as="h1" className="text-4xl font-light tracking-tighter sm:text-5xl lg:text-6xl">
-              Learn the skills,{" "}
+              Learn AI/ML &amp; data analytics,{" "}
               <span className="relative inline-block">
                 <span className="chip-pop relative z-10 rounded-md bg-primary px-2 font-semibold text-primary-foreground">practice</span>
               </span>{" "}
               the code, ace the interview
             </StaggerItem>
             <StaggerItem as="p" className="max-w-xl text-lg text-muted-foreground">
-              Structured learning paths for tech careers, with live code, interactive labs and auto-graded exercises — so you build real skill, not just watch videos.
+              Free, structured courses for aspiring AI/ML engineers and data analysts — Python, SQL, pandas, statistics and machine learning with live code, interactive labs and auto-graded exercises. Build real skill, not just watch videos.
             </StaggerItem>
             <StaggerItem className="flex flex-wrap items-center gap-3">
               <Button asChild size="lg" data-testid="hero-get-started">

@@ -10,6 +10,8 @@ import { topicCompletion, useProgress } from "@/lib/progress";
 import { useAuth } from "@/providers/auth-provider";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { cn } from "@/lib/utils";
+import { seoPaths } from "@/lib/seo";
+import { useSeo } from "@/lib/use-seo";
 
 /** Completion of each live path from stored progress (lessons not yet opened count as 0). */
 function usePathProgress() {
@@ -27,6 +29,7 @@ function usePathProgress() {
 export function PathsPage() {
   const { user } = useAuth();
   const byPath = usePathProgress();
+  useSeo(seoPaths());
 
   return (
     <div className="mx-auto max-w-6xl space-y-10 px-4 py-14 sm:px-6" data-testid="paths-page">

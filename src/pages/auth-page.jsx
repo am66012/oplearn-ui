@@ -4,11 +4,14 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { AuthForm } from "@/components/auth/auth-form";
 import { useAuth } from "@/providers/auth-provider";
 import { readGuestProgress } from "@/lib/progress";
+import { seoNoindex } from "@/lib/seo";
+import { useSeo } from "@/lib/use-seo";
 
 /** Only allow same-site relative redirects after sign-in. */
 const safeNext = (next) => (next && next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard");
 
 export function AuthPage({ mode }) {
+  useSeo(seoNoindex(mode === "register" ? "/register" : "/login", mode === "register" ? "Create account" : "Sign in"));
   const isSignUp = mode === "register";
   const { user, accountsEnabled } = useAuth();
   const navigate = useNavigate();

@@ -45,6 +45,8 @@ import { usePythonStatus } from "@/lib/python";
 import { cn } from "@/lib/utils";
 import { ComingSoon } from "./coming-soon";
 import { NotFound } from "./not-found";
+import { seoLesson } from "@/lib/seo";
+import { useSeo } from "@/lib/use-seo";
 
 function useActiveSection(ids) {
   const [active, setActive] = useState(ids[0]);
@@ -107,6 +109,11 @@ export function LessonPage() {
   // locked lessons aren't downloaded (and Python isn't warmed) until the visitor signs in
   const { data: lesson, isPending, isError, refetch } = useLesson(topicId, { enabled: !locked && !checking });
   usePythonStatus(!locked && !checking); // start downloading Python while the lesson chunk loads
+  // full metadata once the lesson is loaded; until then (or when locked) keep the prerendered head
+  useSeo(useMemo(() => {
+    const meta = seoLesson(phaseId, topicId, lesson);
+    return meta && { ...meta, partial: !lesson };
+  }, [phaseId, topicId, lesson]));
 
   if (!phase || !topicMeta) return <NotFound />;
   if (!hasLesson(topicId)) return <ComingSoon phase={phase} topic={topicMeta} />;
