@@ -5,6 +5,10 @@
   "name": "oplearn-ui",
   "compatibility_date": "2026-11-01",
   "main": "worker/index.js",
+  // Backend (AMJ-CORE). The Worker proxies /api/* here so the session cookie stays on the site's domain.
+  "vars": {
+    "API_ORIGIN": "https://oplearn-core.onrender.com"
+  },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",

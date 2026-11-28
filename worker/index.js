@@ -2,19 +2,50 @@
  * Runs only when no static file in dist/ matches the request (prerendered pages, JS, images, the
  * sitemap… are served directly by Cloudflare's asset layer).
  *
- * Client-side routes that aren't prerendered (/login, /register, unknown paths) get the neutral app
- * shell — not index.html, which is the prerendered landing page with its own title and canonical.
- * React then renders the right screen (and marks auth/404 pages noindex).
+ *  - /api/*  → proxied to the backend (AMJ-CORE on Render, env.API_ORIGIN). Keeping the API on the
+ *              same domain as the site means the httpOnly SameSite=Lax session cookie stays
+ *              first-party — calling onrender.com directly from the browser would be cross-site and
+ *              the cookie would not be sent.
+ *  - anything else (/login, /register, unknown paths) → the neutral app shell, not index.html (the
+ *              prerendered landing page with its own title and canonical). React renders the screen.
  */
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname.startsWith("/api/")) {
-      // The API (AMJ-CORE) isn't hosted on this Worker. Point /api at it with a route or proxy later.
-      return new Response(JSON.stringify({ error: "API not available" }), { status: 503, headers: { "content-type": "application/json" } });
-    }
+    if (url.pathname === "/api" || url.pathname.startsWith("/api/")) return proxyApi(request, url, env);
+
     url.pathname = "/app-shell"; // = dist/app-shell.html under html_handling "drop-trailing-slash"
     const shell = await env.ASSETS.fetch(new Request(url, request));
     return new Response(shell.body, { status: 200, headers: shell.headers });
   },
 };
+
+async function proxyApi(request, url, env) {
+  if (!env.API_ORIGIN) return json({ message: "API origin not configured" }, 503);
+  const target = new URL(url.pathname + url.search, env.API_ORIGIN);
+
+  const headers = new Headers(request.headers);
+  headers.delete("host");
+  headers.set("x-forwarded-host", url.host);
+  headers.set("x-forwarded-proto", url.protocol.replace(":", ""));
+  const ip = request.headers.get("cf-connecting-ip");
+  if (ip) headers.set("x-forwarded-for", ip);
+
+  try {
+    const upstream = await fetch(target, {
+      method: request.method,
+      headers,
+      body: ["GET", "HEAD"].includes(request.method) ? undefined : request.body,
+      redirect: "manual",
+    });
+    // pass the response through as-is (status, body, Set-Cookie); never cache API responses
+    const res = new Response(upstream.body, upstream);
+    res.headers.set("cache-control", "no-store");
+    return res;
+  } catch {
+    // e.g. the Render instance is still waking up
+    return json({ message: "The server is starting up. Please try again in a moment." }, 502);
+  }
+}
+
+const json = (body, status) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });

@@ -128,6 +128,8 @@ Serve `dist/<path>/index.html` for a path when it exists, and `dist/app-shell.ht
 
 **Cloudflare Workers (current setup):** `wrangler.jsonc` serves `dist/` as static assets with `html_handling: "drop-trailing-slash"` (so `/learn/x/y` maps to `dist/learn/x/y/index.html` with no redirect), and `worker/index.js` returns the app shell for anything that isn't a file. In the dashboard: build command `npm run build`, deploy command `npx wrangler deploy`. The `name` in `wrangler.jsonc` must match the Worker's name. Test locally with `npx wrangler dev`.
 
+**API in production:** the Worker proxies `/api/*` to the backend set in `wrangler.jsonc` → `vars.API_ORIGIN` (currently `https://oplearn-core.onrender.com`). The browser only ever talks to `onpointlearn.com`, so the `SameSite=Lax` session cookie stays first-party — don't point `VITE_API_URL` at the Render URL directly, or sign-in breaks (the cookie would be cross-site). On Render's free plan the first request after idle can take ~30–60 s while the instance wakes; the UI keeps retrying the health check.
+
 Other hosts:
 
 ```text
@@ -135,7 +137,7 @@ Other hosts:
 location / { try_files $uri $uri/index.html /app-shell.html; }
 ```
 
-Serve the API under `/api` on the same domain. Use HTTPS, and redirect `www.onpointlearn.com` → `onpointlearn.com` (or the reverse — just pick one, matching `SITE.url`).
+Serve the API under `/api` on the same domain (the Worker does this). Use HTTPS, and redirect `www.onpointlearn.com` → `onpointlearn.com` (or the reverse — just pick one, matching `SITE.url`).
 
 ### Launch checklist (needs you)
 
