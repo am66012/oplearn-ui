@@ -1,4 +1,4 @@
-import { ArrowsOut, Crosshair, Cube, LineSegments, Square } from "@phosphor-icons/react";
+import { Lightbulb, ArrowsOut, Crosshair, Cube, LineSegments, Square } from "@phosphor-icons/react";
 
 /**
  * Lesson: Orthogonality — orthogonal and orthonormal vectors, orthogonal matrices, projection onto a line and onto a
@@ -21,6 +21,20 @@ const lesson = {
   ],
 
   sections: [
+    {
+      id: "big-picture",
+      title: "Right angles: independence and best fits",
+      kicker: "Why least squares is a projection",
+      icon: Lightbulb,
+      blocks: [
+        { type: "p", text: "Two vectors are **orthogonal** when their dot product is zero — they share no direction, so they carry completely separate information. Orthogonal bases make calculations easy (coordinates are just dot products) and orthogonal matrices are pure rotations that preserve lengths." },
+        { type: "p", text: "The big idea: the **best approximation** within a space is the **orthogonal projection** onto it. Least-squares regression is exactly that — the predictions are the projection of y onto the space spanned by your features, and the residual is perpendicular to every feature." },
+        { type: "table", head: ["Phase", "How you'll use it"], rows: [["2 · Math", "PCA axes are orthogonal; projections underlie least squares"], ["5 · Classical ML", "why regression residuals are uncorrelated with the features"], ["6 · Deep learning", "orthogonal weight initialization keeps signals stable"], ["8 · LLMs", "embedding dimensions, decorrelating features, Gram–Schmidt ideas"]] },
+        { type: "callout", tone: "tip", title: "Learn it fast", items: ["Orthogonal ⇔ dot product 0.", "Orthonormal = orthogonal + unit length → coordinates are dot products.", "Orthogonal matrix: `QᵀQ = I`, so `Q⁻¹ = Qᵀ` (cheap to invert).", "Best fit = projection; residual ⊥ the subspace."] },
+        { type: "callout", tone: "info", title: "Tips & tricks", items: ["Check orthogonality numerically with a tolerance: `abs(u @ v) < 1e-9`.", "Never invert a rotation matrix — transpose it.", "Kept k of d PCA components? `VᵀV = I_k`, but `VVᵀ` is a projection, not `I_d`.", "Regression residuals should look like noise; patterns in them mean missing features.", "`np.linalg.qr` gives an orthonormal basis for the columns of a matrix."] },
+        { type: "callout", tone: "interview", text: "“Explain least squares as a projection.” → Predictions live in the column space of X; the best one is y's orthogonal projection onto it, so the residual is perpendicular to every column: XᵀXw = Xᵀy." },
+      ],
+    },
     {
       id: "orthogonal",
       title: "Orthogonal vectors",

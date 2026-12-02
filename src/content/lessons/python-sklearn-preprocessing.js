@@ -1,4 +1,4 @@
-import { ArrowsOutLineVertical, Drop, ListNumbers, Tag, Warning, Path } from "@phosphor-icons/react";
+import { Lightbulb, ArrowsOutLineVertical, Drop, ListNumbers, Tag, Warning, Path } from "@phosphor-icons/react";
 
 /**
  * Lesson: scikit-learn — SimpleImputer, StandardScaler, OneHotEncoder, ordering, get_dummies pitfall
@@ -22,6 +22,19 @@ const lesson = {
   ],
 
   sections: [
+    {
+      id: "big-picture",
+      title: "Why preprocessing exists",
+      kicker: "Raw columns → clean numbers",
+      icon: Lightbulb,
+      blocks: [
+        { type: "p", text: "Models need **numbers, without gaps, on sensible scales**. Real data has missing values, text categories, and features ranging from 0–1 to 0–1,000,000. Preprocessing turns raw columns into a clean numeric matrix — and how you do it often matters more than which model you pick." },
+        { type: "table", head: ["Phase", "How you'll use it"], rows: [["1 · EDA project", "imputing and encoding before the first model"], ["5 · Classical ML", "every tabular model"], ["6 · Deep learning", "normalizing inputs; embeddings instead of one-hot for huge categoricals"], ["9 · MLOps", "the same fitted preprocessing must run in production"]] },
+        { type: "callout", tone: "tip", title: "Learn it fast", items: ["Numbers: **impute** (median) → **scale** (standardize).", "Categories: **impute** (most frequent / constant) → **one-hot** (`handle_unknown=\"ignore\"`).", "Learn every statistic from **training data only**.", "Trees don't need scaling; linear, distance-based and neural models do."] },
+        { type: "callout", tone: "info", title: "Tips & tricks", items: ["`SimpleImputer(add_indicator=True)` keeps “was missing” as a signal.", "High-cardinality categories: group rare levels (`OneHotEncoder(min_frequency=...)`), target-encode inside CV, or use embeddings.", "Log-transform skewed positive features (`np.log1p`) before scaling for linear models.", "`RobustScaler` when outliers dominate.", "For regression targets, transform `y` with `TransformedTargetRegressor`, not by hand."] },
+        { type: "callout", tone: "interview", text: "“Do you need to scale features for a random forest?” → No — trees split on thresholds, which monotonic scaling doesn't change. Linear models, SVMs, k-NN and neural nets do need it." },
+      ],
+    },
     {
       id: "imputer",
       title: "SimpleImputer",

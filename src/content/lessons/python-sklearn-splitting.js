@@ -1,4 +1,4 @@
-import { CalendarBlank, Repeat, Scissors, Stack, Target, Warning } from "@phosphor-icons/react";
+import { Lightbulb, CalendarBlank, Repeat, Scissors, Stack, Target, Warning } from "@phosphor-icons/react";
 
 /**
  * Lesson: scikit-learn — train_test_split, train/validation/test, time splits, StratifiedKFold, cross_val_score
@@ -22,6 +22,20 @@ const lesson = {
   ],
 
   sections: [
+    {
+      id: "big-picture",
+      title: "Why we split data",
+      kicker: "Simulating the future",
+      icon: Lightbulb,
+      blocks: [
+        { type: "p", text: "A model is only useful if it works on data it hasn't seen. **Splitting** simulates that: train on one part, evaluate on a part the model never touched. **Cross-validation** repeats the split several times for a more reliable estimate and a fair comparison between models." },
+        { type: "p", text: "Most evaluation mistakes in ML — inflated scores, models that fail in production — come from a split that let information leak, not from the model." },
+        { type: "table", head: ["Phase", "How you'll use it"], rows: [["5 · Classical ML", "model selection and hyperparameter tuning with CV"], ["6 · Deep learning", "a validation set for early stopping"], ["10 · System design", "time-based splits and offline evaluation before A/B tests"], ["Interviews", "“how would you evaluate this model?”"]] },
+        { type: "callout", tone: "tip", title: "Learn it fast", items: ["Train = learn, validation = choose, test = report **once**.", "Classification → stratify. Time series → split by time. Many rows per person → split by group.", "Cross-validate **pipelines**, not matrices you already preprocessed."] },
+        { type: "callout", tone: "info", title: "Tips & tricks", items: ["`GroupKFold` / `StratifiedGroupKFold` when a customer or patient appears in many rows — otherwise the model memorizes people.", "`TimeSeriesSplit` for temporal data.", "Read the spread of CV scores (std), not just the mean.", "Keep the test set locked until the end; if you tune on it, it's no longer a test set.", "Small data → more folds or repeated CV; big data → a single holdout is often enough."] },
+        { type: "callout", tone: "interview", text: "“How would you split data with several rows per user?” → Split by user (GroupKFold) so no user is in both training and validation; otherwise the score is inflated by memorizing users." },
+      ],
+    },
     {
       id: "split",
       title: "train_test_split",

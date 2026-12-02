@@ -1,4 +1,4 @@
-import { ArrowsOutSimple, ChartScatter, ListNumbers, Scales, Warning } from "@phosphor-icons/react";
+import { Lightbulb, ArrowsOutSimple, ChartScatter, ListNumbers, Scales, Warning } from "@phosphor-icons/react";
 
 /**
  * Lesson: Eigenvalues, eigenvectors and PCA — definition, eigh for symmetric matrices, covariance, the PCA recipe,
@@ -23,6 +23,20 @@ const lesson = {
   ],
 
   sections: [
+    {
+      id: "big-picture",
+      title: "Eigenvectors and PCA: the directions that matter",
+      kicker: "Compressing data without losing the story",
+      icon: Lightbulb,
+      blocks: [
+        { type: "p", text: "An **eigenvector** of a matrix is a direction the matrix only stretches, never turns; the **eigenvalue** is the stretch factor. For a covariance matrix those directions are where the data **varies most**, and the eigenvalues say how much." },
+        { type: "p", text: "**PCA** uses this to compress data: keep the few directions with the most variance, drop the rest. 100 correlated features might boil down to 10 components that keep 95% of the variation — easier to visualize, faster to model, less noise." },
+        { type: "table", head: ["Phase", "How you'll use it"], rows: [["1 · EDA", "2-D PCA scatter plots to see clusters in high-dimensional data"], ["5 · Classical ML", "dimensionality reduction before models; removing correlated noise"], ["6 · Deep learning", "understanding learned representations; whitening"], ["8 · LLMs", "visualizing embeddings; compressing vectors for search"]] },
+        { type: "callout", tone: "tip", title: "Learn it fast", items: ["`Av = λv`: v keeps its direction, λ is the stretch.", "PCA = center → covariance → eigenvectors → keep top k → project.", "Eigenvalue = variance along that component; ratio = explained variance.", "Symmetric matrices (like covariance) → real eigenvalues, perpendicular eigenvectors."] },
+        { type: "callout", tone: "info", title: "Tips & tricks", items: ["Use `np.linalg.eigh` (not `eig`) for symmetric matrices.", "**Standardize** before PCA when features have different units.", "Pick k from the cumulative explained-variance curve (e.g. 90–95%).", "Fit PCA on training data only — put it inside the Pipeline.", "Components can flip sign between runs; v and −v are the same axis."] },
+        { type: "callout", tone: "interview", text: "“How does PCA use eigenvectors?” → It takes the eigenvectors of the data's covariance matrix — the directions of maximum variance, ordered by eigenvalue — keeps the top k and projects the data onto them." },
+      ],
+    },
     {
       id: "definition",
       title: "The definition",

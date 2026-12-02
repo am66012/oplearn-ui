@@ -1,4 +1,4 @@
-import { Copy, Crosshair, Cube, DiceFive, GridFour, Lightning, MathOperations, Ruler, Table, Warning } from "@phosphor-icons/react";
+import { Lightbulb, Copy, Crosshair, Cube, DiceFive, GridFour, Lightning, MathOperations, Ruler, Table, Warning } from "@phosphor-icons/react";
 
 /**
  * Lesson: NumPy — arrays, shape/dtype, indexing, broadcasting, vectorization, axis, linalg, random
@@ -25,6 +25,20 @@ const lesson = {
   ],
 
   sections: [
+    {
+      id: "big-picture",
+      title: "What NumPy is and why ML runs on it",
+      kicker: "The big picture before the details",
+      icon: Lightbulb,
+      blocks: [
+        { type: "p", text: "**NumPy** is Python's library for fast arrays of numbers. A NumPy array is one block of same-typed numbers stored side by side in memory, and its operations run in compiled C instead of Python loops — typically 10–100× faster. pandas, scikit-learn, PyTorch and TensorFlow are all built on this idea, so NumPy is the shared language of numerical Python." },
+        { type: "p", text: "In ML, **everything becomes an array**: a dataset is a matrix `X` (one row per example, one column per feature), an image is a `(height, width, channels)` array, a batch of sentences becomes `(batch, tokens, embedding)`, and model weights are matrices. If you can read shapes and think in whole-array operations, the rest of the path gets much easier." },
+        { type: "table", head: ["Phase", "How you'll use it"], rows: [["1 · pandas", "every DataFrame column is a NumPy array; `.to_numpy()` hands data to models"], ["2 · Math", "vectors, dot products, matrix multiplication, PCA with `np.linalg`"], ["5 · Classical ML", "scikit-learn takes and returns arrays; you'll code logistic regression from scratch in NumPy"], ["6 · Deep learning", "PyTorch tensors copy NumPy's API: shapes, broadcasting, `axis`, slicing"], ["7–8 · NLP/CV & LLMs", "image arrays, embedding matrices, cosine similarity"]] },
+        { type: "callout", tone: "tip", title: "Learn it fast", items: ["Think in **whole arrays**, not elements: write `a * 2`, not a loop.", "Always know the **shape** — print `a.shape` before and after each step.", "`axis=0` collapses rows (one result per column); `axis=1` collapses columns (one result per row).", "**Broadcasting**: compare shapes from the right; sizes must match or be 1.", "**Boolean masks** filter: `a[a > 0]`."] },
+        { type: "callout", tone: "info", title: "Tips & tricks", items: ["Use `np.random.default_rng(seed)` for reproducible randomness (not the legacy `np.random.seed`).", "`@` is matrix multiplication; `*` is element-wise.", "Slices are **views** — changing them changes the original. Use `.copy()` when you need independence.", "Use `keepdims=True` to broadcast a reduction back: `x - x.mean(axis=1, keepdims=True)`.", "Reach for `np.where`, `np.clip`, `np.sum(..., axis=)` before writing a Python `for` loop over rows."] },
+        { type: "callout", tone: "interview", text: "“Why is NumPy faster than Python lists?” → One contiguous block of a single dtype, operations implemented in C with no per-element Python overhead (vectorization), and optimized BLAS routines for linear algebra." },
+      ],
+    },
     {
       id: "arrays",
       title: "Creating arrays",

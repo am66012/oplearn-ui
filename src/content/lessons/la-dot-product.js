@@ -1,4 +1,4 @@
-import { Angle, Brain, Compass, MagnifyingGlass, Plus } from "@phosphor-icons/react";
+import { Lightbulb, Angle, Brain, Compass, MagnifyingGlass, Plus } from "@phosphor-icons/react";
 
 /**
  * Lesson: Dot product — definition, geometric meaning (angle), projection, cosine similarity, where it appears in models
@@ -20,6 +20,20 @@ const lesson = {
   ],
 
   sections: [
+    {
+      id: "big-picture",
+      title: "The one operation behind most of ML",
+      kicker: "Multiply, add — and measure alignment",
+      icon: Lightbulb,
+      blocks: [
+        { type: "p", text: "The **dot product** multiplies two vectors entry by entry and adds the results into one number. That single number means two things: algebraically it's a **weighted sum** (a linear model's prediction `w·x`), geometrically it's **alignment** — `||a|| ||b|| cos θ`, large when vectors point the same way, zero when they're perpendicular." },
+        { type: "p", text: "Every neuron, every linear model, every attention score and every similarity search is a dot product at heart." },
+        { type: "table", head: ["Phase", "How you'll use it"], rows: [["2 · Math", "projections, orthogonality and least squares"], ["5 · Classical ML", "linear and logistic regression predict with `w·x + b`"], ["6 · Deep learning", "each neuron is a dot product followed by a nonlinearity"], ["8 · LLMs", "attention = query·key scores; retrieval ranks by cosine similarity"]] },
+        { type: "callout", tone: "tip", title: "Learn it fast", items: ["`a·b = a₁b₁ + a₂b₂ + …` — the result is a **scalar**.", "Positive = same direction, zero = perpendicular, negative = opposite.", "Cosine similarity = dot product of the unit vectors (length removed).", "Projection of a onto a unit vector u = `(a·u) u`."] },
+        { type: "callout", tone: "info", title: "Tips & tricks", items: ["In NumPy: `a @ b` or `np.dot(a, b)`; `a * b` is element-wise, not a dot product.", "Use cosine similarity when vector length is an artifact (document length, embedding norms).", "Attention divides by `√d` because dot products of random vectors grow with dimension.", "Batch many dot products as one matrix multiply: `X @ w` scores every row at once.", "Clip cosine values to [−1, 1] before `arccos` to avoid NaNs from rounding."] },
+        { type: "callout", tone: "interview", text: "“What does the dot product represent geometrically?” → Length × length × cos(angle): how aligned two vectors are, scaled by their sizes. Zero means perpendicular." },
+      ],
+    },
     {
       id: "definition",
       title: "Definition",

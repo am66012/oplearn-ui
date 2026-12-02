@@ -1,4 +1,4 @@
-import { ChartBar, ChartLine, ChartScatter, FrameCorners, Scales, Warning } from "@phosphor-icons/react";
+import { Lightbulb, ChartBar, ChartLine, ChartScatter, FrameCorners, Scales, Warning } from "@phosphor-icons/react";
 
 /**
  * Lesson: Matplotlib — fig/ax, line, scatter, histogram, bar, class imbalance
@@ -24,6 +24,20 @@ const lesson = {
   ],
 
   sections: [
+    {
+      id: "big-picture",
+      title: "Why plotting matters in ML",
+      kicker: "See it before you model it",
+      icon: Lightbulb,
+      blocks: [
+        { type: "p", text: "**Matplotlib** is Python's foundational plotting library; seaborn and pandas' `.plot()` draw through it. In ML you plot for three jobs: **understanding data** before modelling (EDA), **monitoring training** (loss and metric curves), and **explaining results** (feature importance, confusion matrices, error analysis)." },
+        { type: "p", text: "Each chart answers one question. Picking the right chart for the question is the real skill — the code itself is short." },
+        { type: "table", head: ["Phase", "How you'll use it"], rows: [["1 · EDA project", "distributions, class balance, feature vs target"], ["5 · Classical ML", "learning curves, residual plots, ROC/PR curves, feature importance"], ["6 · Deep learning", "training vs validation loss per epoch; images and predictions"], ["9 · MLOps", "monitoring drift and model quality over time"], ["Portfolio", "clear figures in project READMEs"]] },
+        { type: "callout", tone: "tip", title: "Learn it fast", items: ["Question → chart: **trend** = line, **relationship** = scatter, **distribution** = histogram, **comparison** = bar.", "Always create `fig, ax = plt.subplots()` and call methods on `ax`.", "Every chart: a title that states the finding, labelled axes with units.", "`alpha` for overlap; `density=True` to compare groups of different sizes."] },
+        { type: "callout", tone: "info", title: "Tips & tricks", items: ["Log scale (`ax.set_yscale(\"log\")`) for skewed values and loss curves that span orders of magnitude.", "`df[\"col\"].hist()` / `df.plot(...)` for a quick look; switch to explicit `ax` for anything you keep.", "Plot validation loss next to training loss — the gap is overfitting.", "Annotate the key number on the chart (`ax.text`, `ax.axhline`) so readers don't hunt for it.", "Use one colour per class consistently across all your charts."] },
+        { type: "callout", tone: "interview", text: "“How do you spot overfitting from a plot?” → Training loss keeps falling while validation loss flattens or rises; the widening gap is overfitting — stop early or regularize near the validation minimum." },
+      ],
+    },
     {
       id: "fig-ax",
       title: "One figure, one axes",

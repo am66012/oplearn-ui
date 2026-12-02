@@ -1,4 +1,4 @@
-import { ArrowsLeftRight, Columns, GridFour, Shapes, Swap } from "@phosphor-icons/react";
+import { Lightbulb, ArrowsLeftRight, Columns, GridFour, Shapes, Swap } from "@phosphor-icons/react";
 
 /**
  * Lesson: Matrix multiplication — shape rule, row·column entries, not commutative, Ax as a combination of columns,
@@ -23,6 +23,20 @@ const lesson = {
   ],
 
   sections: [
+    {
+      id: "big-picture",
+      title: "Matrices as machines that transform space",
+      kicker: "Why one multiply runs a whole layer",
+      icon: Lightbulb,
+      blocks: [
+        { type: "p", text: "**Matrix multiplication** combines many dot products at once: entry (i, j) of AB is row i of A dotted with column j of B. That's how a whole **batch** of examples passes through a layer in one operation (`X @ W`), and why GPUs — built for exactly this — made deep learning practical." },
+        { type: "p", text: "Geometrically, a matrix is a **transformation**: it rotates, stretches, squashes or shears space. Multiplying matrices composes transformations, which is why order matters (AB ≠ BA)." },
+        { type: "table", head: ["Phase", "How you'll use it"], rows: [["2 · Math", "rank, inverses and eigenvectors are all about what a matrix does to space"], ["5 · Classical ML", "predictions for all rows: `X @ w`"], ["6 · Deep learning", "every linear layer, convolution (as a matrix op) and batch"], ["8 · LLMs", "attention: `softmax(QKᵀ/√d) V` is three matrix multiplies"]] },
+        { type: "callout", tone: "tip", title: "Learn it fast", items: ["Shape rule: `(m×n)(n×p) = (m×p)` — inner sizes must match.", "Not commutative: AB and BA differ (or one doesn't exist).", "`Ax` = a linear combination of A's **columns**.", "A matrix's columns are where it sends the basis vectors."] },
+        { type: "callout", tone: "info", title: "Tips & tricks", items: ["Use `@` in NumPy/PyTorch; `*` is element-wise.", "When a product fails, write both shapes side by side and find the mismatched inner pair.", "`(AB)C = A(BC)` — multiply in the order that keeps intermediates small.", "A linear layer `Wx + b` is affine: the bias shifts the origin.", "Batch dimension first: `(batch, features) @ (features, out)`."] },
+        { type: "callout", tone: "interview", text: "“Why isn't matrix multiplication commutative?” → Each matrix is a transformation and AB means “apply B, then A”; rotating then shearing differs from shearing then rotating — and the shapes often don't even allow BA." },
+      ],
+    },
     {
       id: "shape-rule",
       title: "The shape rule",

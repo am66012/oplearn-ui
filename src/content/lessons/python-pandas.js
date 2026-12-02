@@ -1,4 +1,4 @@
-import { Broom, Crosshair, Eye, FilePlus, Funnel, Question, Rows, Table, Warning } from "@phosphor-icons/react";
+import { Lightbulb, Broom, Crosshair, Eye, FilePlus, Funnel, Question, Rows, Table, Warning } from "@phosphor-icons/react";
 
 /**
  * Lesson: Pandas basics — Series/DataFrame, inspection, loc/iloc, filtering, new columns, missing values, IO
@@ -23,6 +23,20 @@ const lesson = {
   ],
 
   sections: [
+    {
+      id: "big-picture",
+      title: "What pandas is and where it fits",
+      kicker: "Spreadsheets in code",
+      icon: Lightbulb,
+      blocks: [
+        { type: "p", text: "**pandas** is the library for tabular data. Its **DataFrame** is a table of named columns — each one a NumPy array — with an **index** labelling the rows. It reads CSV, Excel, SQL and Parquet, cleans messy values, and reshapes data into the matrix a model needs." },
+        { type: "p", text: "In real ML projects most of the time goes into data, not models. pandas is where that time is spent: loading, inspecting, cleaning, joining and engineering features, before handing a clean numeric matrix to scikit-learn or PyTorch." },
+        { type: "table", head: ["Phase", "How you'll use it"], rows: [["1 · EDA project", "load, inspect, find missing values and outliers"], ["4 · SQL", "pandas equivalents of SELECT, WHERE, GROUP BY and JOIN"], ["5 · Classical ML", "feature engineering; train/test DataFrames go straight into pipelines"], ["9 · MLOps", "batch scoring jobs and data validation checks"], ["Interviews", "pandas coding rounds and take-home assignments"]] },
+        { type: "callout", tone: "tip", title: "Learn it fast", items: ["A DataFrame is a **dict of columns** sharing one index.", "Columns: `df[\"col\"]` / `df[[...]]`. Rows: `loc` (labels) or `iloc` (positions).", "Filter with boolean masks joined by `&`, `|`, `~` — with parentheses.", "Create columns with vectorized expressions; avoid row-wise `apply`.", "Start every dataset with `df.info()` and `df.isna().sum()`."] },
+        { type: "callout", tone: "info", title: "Tips & tricks", items: ["Fix types at load time: `pd.read_csv(..., parse_dates=[...], dtype={...})`.", "Assign with one `df.loc[mask, \"col\"] = value` to avoid chained-assignment surprises.", "`df[\"target\"].value_counts(normalize=True)` gives class balance in one line.", "Repeated strings → `category` dtype to save memory and speed up groupby.", "Method chaining (`df.query(...).assign(...).sort_values(...)`) keeps steps readable."] },
+        { type: "callout", tone: "interview", text: "“How do you handle missing values?” → Measure them first, decide per column (drop, median/mode, missing indicator), and compute fill values on the training data only to avoid leakage." },
+      ],
+    },
     {
       id: "structures",
       title: "Series and DataFrame",

@@ -155,6 +155,44 @@ const AI_PHASES = [
           { id: "la-norms", title: "Norms: L1, L2 & regularization", short: "Norms & regularization", status: "ready", minutes: 40 },
         ],
       },
+      {
+        title: "Calculus",
+        topics: [
+          { id: "calc-derivatives", title: "Derivatives: slope & rate of change", short: "Derivatives", status: "ready", minutes: 30 },
+          { id: "calc-partials", title: "Partial derivatives", short: "Partial derivatives", status: "ready", minutes: 30 },
+          { id: "calc-gradient", title: "The gradient", short: "Gradient", status: "ready", minutes: 30 },
+          { id: "calc-chain-rule", title: "The chain rule & backpropagation", short: "Chain rule", status: "ready", minutes: 35 },
+          { id: "calc-gradient-descent", title: "Gradient descent", short: "Gradient descent", status: "ready", minutes: 35 },
+          { id: "calc-learning-rate", title: "The learning rate", short: "Learning rate", status: "ready", minutes: 30 },
+          { id: "calc-minima-saddles", title: "Local minima, saddles & the global minimum", short: "Minima & saddles", status: "ready", minutes: 35 },
+          { id: "calc-convexity", title: "Convex vs non-convex losses", short: "Convexity", status: "ready", minutes: 30 },
+          { id: "calc-momentum-adam", title: "Momentum & Adam", short: "Momentum & Adam", status: "ready", minutes: 40 },
+        ],
+      },
+      {
+        title: "Probability",
+        topics: [
+          { id: "prob-fundamentals", title: "Probability fundamentals & Bayes' theorem", short: "Bayes' theorem", status: "ready", minutes: 40 },
+          { id: "prob-random-variables", title: "Random variables, expectation & variance", short: "Random variables", status: "ready", minutes: 35 },
+          { id: "prob-distributions", title: "Common distributions", short: "Distributions", status: "ready", minutes: 40 },
+          { id: "prob-limit-theorems", title: "Law of large numbers & CLT", short: "LLN & CLT", status: "ready", minutes: 35 },
+        ],
+      },
+      {
+        title: "Statistics",
+        topics: [
+          { id: "ml-stats-descriptive", title: "Descriptive statistics & outliers", short: "Descriptive stats", status: "ready", minutes: 35 },
+          { id: "stats-correlation", title: "Correlation & causation", short: "Correlation", status: "ready", minutes: 35 },
+          { id: "stats-inference", title: "Hypothesis tests, p-values & CIs", short: "Inference", status: "ready", minutes: 45 },
+          { id: "ml-ab-testing", title: "A/B testing & experiment design", short: "A/B testing", status: "ready", minutes: 40 },
+        ],
+      },
+      {
+        title: "Practice milestones",
+        topics: [
+          { id: "math-practice", title: "Math practice: derive, compute, explain", short: "Math practice", status: "ready", minutes: 30 },
+        ],
+      },
     ],
   },
   { id: "dsa", number: 3, title: "DSA", weeks: "1–8", icon: TreeStructure, summary: "Patterns and problems for coding rounds.", groups: [] },

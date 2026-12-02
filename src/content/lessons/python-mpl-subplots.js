@@ -1,4 +1,4 @@
-import { FloppyDisk, GridFour, ListBullets, Ruler, SquaresFour, Warning } from "@phosphor-icons/react";
+import { Lightbulb, FloppyDisk, GridFour, ListBullets, Ruler, SquaresFour, Warning } from "@phosphor-icons/react";
 
 /**
  * Lesson: Matplotlib — subplots, shared axes, labels/titles/limits, legends, tight_layout, savefig
@@ -22,6 +22,19 @@ const lesson = {
   ],
 
   sections: [
+    {
+      id: "big-picture",
+      title: "Figures that communicate",
+      kicker: "Several charts, one story",
+      icon: Lightbulb,
+      blocks: [
+        { type: "p", text: "Real analyses need related charts side by side: distributions of every feature, training vs validation curves, before vs after. **Subplots** arrange them on one figure with a shared size, labels and legend, and **`savefig`** turns that figure into a file for a report, README or slide." },
+        { type: "table", head: ["Phase", "How you'll use it"], rows: [["1 · EDA project", "a grid of histograms for every numeric feature"], ["5 · Classical ML", "model-comparison panels; confusion matrix next to a ROC curve"], ["6 · Deep learning", "grids of sample images with predictions"], ["Portfolio", "saved figures embedded in READMEs and reports"]] },
+        { type: "callout", tone: "tip", title: "Learn it fast", items: ["`fig, axes = plt.subplots(rows, cols, figsize=...)`, then loop over `axes.ravel()`.", "One panel = one claim (`ax.set_title`); the page = the story (`fig.suptitle`).", "`fig.tight_layout()` before `fig.savefig(..., dpi=150, bbox_inches=\"tight\")`."] },
+        { type: "callout", tone: "info", title: "Tips & tricks", items: ["`sharex` / `sharey` when panels compare the same quantity.", "PNG for documents; SVG/PDF for slides that may be zoomed.", "`plt.close(fig)` in loops and scripts to free memory.", "Prefer `fig.savefig` over `plt.savefig` when several figures are open.", "Hide empty panels in a grid with `ax.set_visible(False)`."] },
+        { type: "callout", tone: "interview", text: "“How would you present model results to a stakeholder?” → A small grid: the headline metric against a baseline, a confusion matrix or error breakdown, and one chart of what drives predictions — each with a one-sentence title." },
+      ],
+    },
     {
       id: "grid",
       title: "plt.subplots",

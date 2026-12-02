@@ -1,4 +1,4 @@
-import { ArrowsClockwise, GridFour, Shapes, Square } from "@phosphor-icons/react";
+import { Lightbulb, ArrowsClockwise, GridFour, Shapes, Square } from "@phosphor-icons/react";
 
 /**
  * Lesson: Matrices — shape, ML conventions, transpose and its rules, identity, special shapes
@@ -20,6 +20,20 @@ const lesson = {
   ],
 
   sections: [
+    {
+      id: "big-picture",
+      title: "Why matrices are everywhere in ML",
+      kicker: "Tables of numbers with superpowers",
+      icon: Lightbulb,
+      blocks: [
+        { type: "p", text: "A **matrix** is a rectangular grid of numbers. In ML your **dataset** is a matrix (rows = examples, columns = features), a neural-network **layer** is a matrix of weights, and a **covariance** matrix summarizes how features vary together. Reading shapes fluently is the most practical linear-algebra skill there is: most bugs in ML code are shape bugs." },
+        { type: "p", text: "The transpose, the identity and a few special shapes (symmetric, diagonal, orthogonal) show up constantly — recognizing them tells you what operations are allowed and cheap." },
+        { type: "table", head: ["Phase", "How you'll use it"], rows: [["1 · Python", "NumPy 2-D arrays and pandas DataFrames are matrices"], ["5 · Classical ML", "X of shape (n, d); the normal equation uses XᵀX"], ["6 · Deep learning", "layer weights W, batches of inputs, `nn.Linear` shapes"], ["7–8 · NLP/CV & LLMs", "images as matrices; attention score matrices"]] },
+        { type: "callout", tone: "tip", title: "Learn it fast", items: ["Shape is `(rows, columns)`; first index picks a row.", "Transpose swaps the two: `(m, n) → (n, m)`; `(AB)ᵀ = BᵀAᵀ`.", "The identity `I` is square and changes nothing: `AI = A`.", "Symmetric `Aᵀ = A` (covariance, XᵀX); orthogonal `QᵀQ = I` (rotations)."] },
+        { type: "callout", tone: "info", title: "Tips & tricks", items: ["Print `.shape` at every step when debugging; write expected shapes as comments.", "`X.T @ X` is `(d, d)` — small, even for millions of rows.", "PyTorch's `nn.Linear` stores weights as `(out, in)` and computes `x @ W.T`.", "`np.eye(n)` for the identity, `np.diag(v)` for a diagonal matrix.", "Only square matrices can have inverses or eigenvalues — check squareness first."] },
+        { type: "callout", tone: "interview", text: "“A layer computes y = xW with x shaped (batch, in). What shape must W be for an output of (batch, out)?” → `(in, out)` — inner dimensions must match." },
+      ],
+    },
     {
       id: "shape",
       title: "Shape",

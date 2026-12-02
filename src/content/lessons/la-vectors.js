@@ -1,4 +1,4 @@
-import { ArrowUpRight, Compass, Plus, Ruler, Table } from "@phosphor-icons/react";
+import { Lightbulb, ArrowUpRight, Compass, Plus, Ruler, Table } from "@phosphor-icons/react";
 
 /**
  * Lesson: Vectors — what a vector is, addition and scaling, linear combinations, L2 magnitude, unit vectors, ML notation
@@ -20,6 +20,20 @@ const lesson = {
   ],
 
   sections: [
+    {
+      id: "big-picture",
+      title: "Why vectors are the language of ML",
+      kicker: "The big picture before the details",
+      icon: Lightbulb,
+      blocks: [
+        { type: "p", text: "A **vector** is an ordered list of numbers that you can add, scale and measure. That's exactly what ML works with: one customer's features, one word's embedding, one image's pixels, a model's weights — all vectors. Linear algebra is the toolkit for doing arithmetic on them, and every later topic builds on it." },
+        { type: "p", text: "Think of a vector two ways at once: as a **point** in space (where this example sits) and as an **arrow** (a direction and a length). Similar things end up close together; a model's weights point in the direction that separates classes." },
+        { type: "table", head: ["Phase", "How you'll use it"], rows: [["2 · Math", "dot products, matrices, norms and PCA all start here"], ["5 · Classical ML", "each row of X is a feature vector; k-NN and k-means compare distances between them"], ["6 · Deep learning", "activations and gradients are vectors flowing through layers"], ["8 · LLMs", "embeddings: words, documents and images as vectors; similarity search"]] },
+        { type: "callout", tone: "tip", title: "Learn it fast", items: ["A vector = a list of numbers with a direction and a length.", "Length (L2 norm) = Pythagoras: square, sum, square root.", "Unit vector = divide by the length → direction only.", "Linear combination `a·u + b·w` = “weights times features, summed”."] },
+        { type: "callout", tone: "info", title: "Tips & tricks", items: ["In NumPy a 1-D array is the usual vector; `x.shape == (d,)`.", "Normalize embeddings before comparing them, unless their length carries meaning.", "Distance between two points is the norm of their difference: `np.linalg.norm(a - b)`.", "Remember (3, 4) → length 5: a quick sanity check for any norm code.", "Name the axis out loud: a **row** of X is an example, a **column** is a feature."] },
+        { type: "callout", tone: "interview", text: "“What's an embedding?” → A learned vector representation where similar items (words, users, products) are close together, so geometry — distances and dot products — captures meaning." },
+      ],
+    },
     {
       id: "what",
       title: "What a vector is",

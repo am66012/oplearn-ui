@@ -1,4 +1,4 @@
-import { ChartBar, GridNine, ListNumbers, Rows, SquaresFour, Warning } from "@phosphor-icons/react";
+import { Lightbulb, ChartBar, GridNine, ListNumbers, Rows, SquaresFour, Warning } from "@phosphor-icons/react";
 
 /**
  * Lesson: Seaborn — histplot, boxplot, correlation heatmap, pairplot, a feature-analysis sequence
@@ -22,6 +22,19 @@ const lesson = {
   ],
 
   sections: [
+    {
+      id: "big-picture",
+      title: "What seaborn adds",
+      kicker: "Statistical charts in one line",
+      icon: Lightbulb,
+      blocks: [
+        { type: "p", text: "**seaborn** is a statistical plotting library built on Matplotlib. It works directly with pandas DataFrames: name the columns (`x=`, `y=`, `hue=`) and it groups, aggregates and colours for you. Charts that take 15 lines in Matplotlib — histograms per class, box plots per category, correlation heatmaps — take one." },
+        { type: "table", head: ["Phase", "How you'll use it"], rows: [["1 · EDA project", "feature vs target, correlations, class distributions"], ["2 · Statistics", "distributions and confidence intervals"], ["5 · Classical ML", "heatmaps to spot redundant features; error analysis by segment"], ["Portfolio", "polished EDA figures"]] },
+        { type: "callout", tone: "tip", title: "Learn it fast", items: ["Pass `data=df` plus column names; split by a category with `hue=`.", "Axes-level functions (`histplot`, `boxplot`, `heatmap`) take `ax=`; figure-level ones (`pairplot`, `displot`, `catplot`) make their own figure.", "It's Matplotlib underneath — finish with `ax.set_title`, `ax.set_xlabel`."] },
+        { type: "callout", tone: "info", title: "Tips & tricks", items: ["Call `sns.set_theme()` once for consistent styling.", "Compare classes fairly with `stat=\"density\", common_norm=False`.", "Hide the duplicate triangle of a heatmap: `mask=np.triu(np.ones_like(corr, dtype=bool))`.", "Sample big data (`df.sample(5000)`) before `pairplot` or dense scatters.", "`sns.countplot(data=df, x=\"target\")` is the fastest class-balance chart."] },
+        { type: "callout", tone: "interview", text: "“How do you check whether a feature is useful before modelling?” → Plot its distribution by class (histplot/boxplot with `hue`), check its correlation with the target and with other features, and confirm it's available at prediction time." },
+      ],
+    },
     {
       id: "histplot",
       title: "histplot",

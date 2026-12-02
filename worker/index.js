@@ -30,6 +30,14 @@ async function proxyApi(request, url, env) {
   headers.set("x-forwarded-proto", url.protocol.replace(":", ""));
   const ip = request.headers.get("cf-connecting-ip");
   if (ip) headers.set("x-forwarded-for", ip);
+  // The real visitor IP for the API's per-user rate limits. Never trust copies sent by the client;
+  // the API only believes x-oplearn-client-ip when the shared PROXY_SECRET matches.
+  headers.delete("x-oplearn-client-ip");
+  headers.delete("x-oplearn-proxy-secret");
+  if (ip && env.PROXY_SECRET) {
+    headers.set("x-oplearn-client-ip", ip);
+    headers.set("x-oplearn-proxy-secret", env.PROXY_SECRET);
+  }
 
   try {
     const upstream = await fetch(target, {

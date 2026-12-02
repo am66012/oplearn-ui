@@ -1,4 +1,4 @@
-import { Columns, Funnel, GitFork, ListMagnifyingGlass, TreeStructure, Warning } from "@phosphor-icons/react";
+import { Lightbulb, Columns, Funnel, GitFork, ListMagnifyingGlass, TreeStructure, Warning } from "@phosphor-icons/react";
 
 /**
  * Lesson: scikit-learn — ColumnTransformer: numeric and categorical branches, the full model, remainder,
@@ -24,6 +24,19 @@ const lesson = {
   ],
 
   sections: [
+    {
+      id: "big-picture",
+      title: "Real tables have mixed columns",
+      kicker: "The right transformer for each column",
+      icon: Lightbulb,
+      blocks: [
+        { type: "p", text: "Business data mixes **numbers** (age, fee), **categories** (plan, city) and sometimes **text** or **dates** — each needs different preprocessing. **ColumnTransformer** applies the right transformer to each group of columns and stitches the results into one matrix, so a single Pipeline goes from a raw DataFrame to predictions." },
+        { type: "table", head: ["Phase", "How you'll use it"], rows: [["1 · EDA project", "the handoff from exploration to the first model"], ["Project 1", "the standard tabular setup"], ["9 · MLOps", "raw JSON → DataFrame → pipeline inside an API"], ["Interviews", "whiteboarding a full preprocessing pipeline"]] },
+        { type: "callout", tone: "tip", title: "Learn it fast", items: ["Each entry is `(name, transformer, columns)`.", "Select columns by name and pass DataFrames.", "`remainder=\"drop\"` is the default — list every column you need.", "Inspect the output with `get_feature_names_out()`."] },
+        { type: "callout", tone: "info", title: "Tips & tricks", items: ["`make_column_selector(dtype_include=\"number\")` picks columns by type automatically.", "Drop ids and the target before building the column lists.", "Text column? Add a `TfidfVectorizer` branch and pass the column name as a string, not a list.", "Dates: extract month, weekday or “days since” in a `FunctionTransformer` step first.", "`verbose_feature_names_out=False` gives shorter feature names."] },
+        { type: "callout", tone: "interview", text: "“Walk me through preprocessing a table with numeric, categorical and missing values.” → ColumnTransformer: numeric → median imputer + scaler; categorical → most-frequent imputer + one-hot (ignore unknown); wrap it with the model in a Pipeline and cross-validate." },
+      ],
+    },
     {
       id: "branches",
       title: "Two branches",

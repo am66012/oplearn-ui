@@ -1,4 +1,4 @@
-import { Function as FunctionIcon, LinkBreak, Stack, ArrowCounterClockwise, Warning } from "@phosphor-icons/react";
+import { Lightbulb, Function as FunctionIcon, LinkBreak, Stack, ArrowCounterClockwise, Warning } from "@phosphor-icons/react";
 
 /**
  * Lesson: Rank and inverse — linear independence, rank, null space, when an inverse exists, closed-form linear regression,
@@ -21,6 +21,20 @@ const lesson = {
   ],
 
   sections: [
+    {
+      id: "big-picture",
+      title: "Rank and inverses: can a model learn unique weights?",
+      kicker: "Redundancy, solvability, regression",
+      icon: Lightbulb,
+      blocks: [
+        { type: "p", text: "**Rank** counts how many genuinely independent directions a matrix has — how many features carry new information. An **inverse** undoes a transformation, and it exists only when nothing is squashed (full rank). Together they answer a practical question: does a problem have **one** best answer?" },
+        { type: "p", text: "That's linear regression's closed form `w = (XᵀX)⁻¹Xᵀy`. Duplicate or near-duplicate features make XᵀX (nearly) non-invertible — that's **multicollinearity**, and it's why ridge regression exists." },
+        { type: "table", head: ["Phase", "How you'll use it"], rows: [["2 · Math", "eigenvalues and PCA (zero eigenvalue ⇔ singular)"], ["5 · Classical ML", "normal equation, multicollinearity, ridge regularization"], ["5 · Feature engineering", "spotting redundant features (one is a sum of others)"], ["6 · Deep learning", "low-rank adaptation (LoRA) fine-tunes models with low-rank updates"]] },
+        { type: "callout", tone: "tip", title: "Learn it fast", items: ["Rank = number of independent columns (≤ min(rows, cols)).", "Inverse exists ⇔ square + full rank ⇔ det ≠ 0.", "Normal equation: invert the small `d×d` matrix XᵀX, never the data.", "Near-duplicate features → huge, unstable weights; ridge adds λI to fix it."] },
+        { type: "callout", tone: "info", title: "Tips & tricks", items: ["Solve, don't invert: `np.linalg.solve(A, b)` or `lstsq` — faster and more stable.", "`np.linalg.matrix_rank(X)` < number of columns ⇒ a redundant feature.", "`np.linalg.cond` measures how close to singular a matrix is (huge = trouble).", "Rectangular or rank-deficient? Use the pseudoinverse `np.linalg.pinv`.", "Drop one of each pair of perfectly correlated features before linear models."] },
+        { type: "callout", tone: "interview", text: "“Explain multicollinearity with rank.” → Correlated features make X's columns (nearly) dependent, so XᵀX is (nearly) singular and its inverse explodes — weights become unstable. Ridge adds λ to every eigenvalue and fixes it." },
+      ],
+    },
     {
       id: "independence",
       title: "Linear independence",

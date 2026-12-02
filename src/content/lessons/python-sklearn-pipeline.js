@@ -1,4 +1,4 @@
-import { FloppyDisk, FlowArrow, Link as LinkIcon, ShieldCheck, Sliders, Warning } from "@phosphor-icons/react";
+import { Lightbulb, FloppyDisk, FlowArrow, Link as LinkIcon, ShieldCheck, Sliders, Warning } from "@phosphor-icons/react";
 
 /**
  * Lesson: scikit-learn — Pipeline: chaining steps, why it beats manual steps (CV leakage), named_steps, step__param,
@@ -24,6 +24,19 @@ const lesson = {
   ],
 
   sections: [
+    {
+      id: "big-picture",
+      title: "Why pipelines matter",
+      kicker: "From notebook to shippable model",
+      icon: Lightbulb,
+      blocks: [
+        { type: "p", text: "A **Pipeline** chains preprocessing steps and a model into one object that behaves like a single model. It's the difference between a notebook that happens to work and a model you can cross-validate honestly, tune and ship — the exact same transformations run in training, evaluation and production." },
+        { type: "table", head: ["Phase", "How you'll use it"], rows: [["5 · Classical ML", "every serious model; `GridSearchCV` over pipeline parameters"], ["Project 1", "the tabular-ML deliverable"], ["9 · MLOps", "`joblib.dump` the pipeline and load it in a FastAPI service"], ["Interviews", "leakage and reproducibility questions"]] },
+        { type: "callout", tone: "tip", title: "Learn it fast", items: ["Steps are `(name, object)` pairs: every step but the last transforms; the last predicts.", "`fit` runs `fit_transform` through the steps; `predict` only transforms.", "Tune with `step__param` names.", "Save and serve the **whole** pipeline, never the pieces."] },
+        { type: "callout", tone: "info", title: "Tips & tricks", items: ["`make_pipeline(...)` names the steps for you.", "Slice a pipeline: `pipe[:-1]` is the preprocessing part, `pipe[-1]` the model.", "`set_config(display=\"diagram\")` draws the pipeline in notebooks.", "Put feature selection and resampling (imbalanced-learn's Pipeline for SMOTE) inside the pipeline so they're CV-safe.", "Version the saved pipeline with the training code and a data snapshot."] },
+        { type: "callout", tone: "interview", text: "“How do you make sure production preprocessing matches training?” → Ship one fitted Pipeline (preprocessing + model) as a single artifact; the service only calls `predict`." },
+      ],
+    },
     {
       id: "estimator",
       title: "A pipeline is an estimator",

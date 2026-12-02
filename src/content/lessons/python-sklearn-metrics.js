@@ -1,4 +1,4 @@
-import { ChartLineDown, GridFour, ListChecks, Scales, Table, Target } from "@phosphor-icons/react";
+import { Lightbulb, ChartLineDown, GridFour, ListChecks, Scales, Table, Target } from "@phosphor-icons/react";
 
 /**
  * Lesson: scikit-learn — accuracy, confusion matrix, precision/recall/F1, classification_report (macro/weighted),
@@ -23,6 +23,19 @@ const lesson = {
   ],
 
   sections: [
+    {
+      id: "big-picture",
+      title: "Why the metric matters",
+      kicker: "Turning “is it good?” into a number",
+      icon: Lightbulb,
+      blocks: [
+        { type: "p", text: "A metric turns “is the model good?” into a number — and the wrong one hides real problems (95% accuracy that never finds fraud). The metric should reflect the **business cost** of each kind of mistake, and every number should be compared with a **simple baseline**." },
+        { type: "table", head: ["Phase", "How you'll use it"], rows: [["5 · Classical ML", "choosing and optimizing metrics; ROC and PR curves"], ["6 · Deep learning", "validation metrics tracked per epoch"], ["10 · System design", "offline metrics vs online A/B-test metrics"], ["Interviews", "precision vs recall and imbalanced data — asked constantly"]] },
+        { type: "callout", tone: "tip", title: "Learn it fast", items: ["Classification: accuracy only when classes are balanced; otherwise precision, recall, F1, PR-AUC.", "Regression: RMSE (same units as `y`) and MAE, compared with predicting the mean.", "Always state the baseline next to your number.", "Choose decision thresholds on validation data, never the test set."] },
+        { type: "callout", tone: "info", title: "Tips & tricks", items: ["`ConfusionMatrixDisplay.from_predictions(y_true, y_pred)` plots a confusion matrix in one line.", "Rare positives: prefer `average_precision_score` (PR-AUC); ROC-AUC can look rosy.", "Log `classification_report(output_dict=True)`; read the printed version.", "Pass `scoring=` to `cross_val_score` / `GridSearchCV` to optimize the metric you actually care about.", "Small test sets: report the CV spread or a confidence interval, not one number."] },
+        { type: "callout", tone: "interview", text: "“Your fraud model has 99% accuracy. Good?” → Not necessarily: with 1% fraud, always predicting “no fraud” scores 99%. Check precision and recall on the fraud class and PR-AUC against that baseline." },
+      ],
+    },
     {
       id: "accuracy",
       title: "Accuracy",

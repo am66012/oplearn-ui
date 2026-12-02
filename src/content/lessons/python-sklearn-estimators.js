@@ -1,4 +1,4 @@
-import { Cpu, Gear, Lightning, MagicWand, Warning, Path } from "@phosphor-icons/react";
+import { Lightbulb, Cpu, Gear, Lightning, MagicWand, Warning, Path } from "@phosphor-icons/react";
 
 /**
  * Lesson: scikit-learn — the estimator interface: fit, predict, predict_proba, transform, fit_transform, leakage
@@ -22,6 +22,20 @@ const lesson = {
   ],
 
   sections: [
+    {
+      id: "big-picture",
+      title: "What scikit-learn is",
+      kicker: "One interface for classical ML",
+      icon: Lightbulb,
+      blocks: [
+        { type: "p", text: "**scikit-learn** is Python's standard library for classical machine learning: linear and logistic regression, decision trees, random forests, gradient boosting, SVMs, k-means and PCA — plus preprocessing, model selection and metrics. Its superpower is **one consistent interface**: every object has `fit`, then `predict` or `transform`, so swapping a logistic regression for a random forest is a one-line change." },
+        { type: "p", text: "It works on NumPy arrays and pandas DataFrames, runs on a normal CPU, and is the right first tool for **tabular data** — which is most real business ML." },
+        { type: "table", head: ["Phase", "How you'll use it"], rows: [["1 · Python for ML", "the API, pipelines and evaluation basics (this module)"], ["5 · Classical ML", "every algorithm, cross-validation and tuning"], ["Project 1", "an end-to-end tabular model"], ["9 · MLOps", "save pipelines with joblib; serve them behind FastAPI"], ["Interviews", "fit/transform and leakage questions"]] },
+        { type: "callout", tone: "tip", title: "Learn it fast", items: ["An estimator has `fit(X, y)`; settings go in the constructor, learned values end with `_`.", "Transformers: `fit` learns (a mean, a vocabulary), `transform` applies it. Models: `fit` learns, `predict` outputs.", "`fit` only ever sees **training** data.", "Shapes: `X` is 2-D `(n_samples, n_features)`; `y` is 1-D."] },
+        { type: "callout", tone: "info", title: "Tips & tricks", items: ["One feature? Reshape to 2-D: `X.reshape(-1, 1)`.", "Set `random_state` everywhere for reproducible results.", "`set_config(transform_output=\"pandas\")` keeps column names through transformers.", "Start with `DummyClassifier` / `DummyRegressor` as a baseline before any real model.", "`model.get_params()` shows every setting you can tune."] },
+        { type: "callout", tone: "interview", text: "“Why is scikit-learn's API design useful?” → A uniform fit/predict/transform interface makes models interchangeable, composable in pipelines and tunable with grid search — the same code works for any estimator." },
+      ],
+    },
     {
       id: "estimator",
       title: "The estimator",

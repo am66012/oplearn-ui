@@ -1,4 +1,4 @@
-import { CalendarBlank, Database, GitMerge, Lightning, Ranking, Table, TreeStructure, Warning } from "@phosphor-icons/react";
+import { Lightbulb, CalendarBlank, Database, GitMerge, Lightning, Ranking, Table, TreeStructure, Warning } from "@phosphor-icons/react";
 
 /**
  * Lesson: Pandas — groupby/agg/transform, merge/concat, pivot/melt, map/apply, datetime, rank, SQL equivalents
@@ -23,6 +23,20 @@ const lesson = {
   ],
 
   sections: [
+    {
+      id: "big-picture",
+      title: "Group, join, reshape — the analytics trio",
+      kicker: "Where features come from",
+      icon: Lightbulb,
+      blocks: [
+        { type: "p", text: "Most questions about data are aggregations: average fee per plan, revenue per month, churn rate per city. **`groupby`** is pandas' *split–apply–combine*: split rows into groups, apply an aggregation to each, combine the results into a new table. **`merge`** joins tables like SQL joins, and **`pivot_table` / `melt`** switch between long and wide layouts." },
+        { type: "p", text: "In ML this is **feature engineering**: customer-level features such as orders per customer, average spend or days since the last order are built with `groupby` + `merge` before training." },
+        { type: "table", head: ["Phase", "How you'll use it"], rows: [["1 · EDA project", "segment comparisons: churn by plan, tenure by class"], ["4 · SQL", "the same thinking as GROUP BY and JOIN"], ["5 · Classical ML", "aggregate features and (carefully) target encoding"], ["10 · System design", "offline feature pipelines and feature stores"]] },
+        { type: "callout", tone: "tip", title: "Learn it fast", items: ["`groupby` = SQL `GROUP BY`; name outputs with `.agg(n=(\"id\", \"count\"))`.", "`agg` returns one row per group; `transform` returns values aligned to the original rows.", "`merge(how=...)` mirrors SQL: inner, left, right, outer.", "**Check row counts after every merge** to catch fan-out.", "Long format (one row per observation) suits groupby and plotting; wide suits matrices."] },
+        { type: "callout", tone: "info", title: "Tips & tricks", items: ["`as_index=False` or `.reset_index()` gives back a flat table.", "`merge(..., validate=\"one_to_many\", indicator=True)` catches bad keys and unmatched rows.", "`size()` counts rows; `count()` skips NaN.", "`pd.crosstab(a, b, normalize=\"index\")` for quick two-way rate tables.", "Compute group-level features on training data only (or inside CV folds) to avoid leakage."] },
+        { type: "callout", tone: "interview", text: "“Build a feature: each customer's average order value.” → `orders.groupby(\"customer_id\")[\"amount\"].mean()`, then left-merge onto the customer table and decide how to fill customers with no orders." },
+      ],
+    },
     {
       id: "groupby",
       title: "groupby",

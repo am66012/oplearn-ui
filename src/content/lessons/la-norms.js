@@ -1,4 +1,4 @@
-import { Diamond, Circle, Ruler, Scales, Sliders } from "@phosphor-icons/react";
+import { Lightbulb, Diamond, Circle, Ruler, Scales, Sliders } from "@phosphor-icons/react";
 
 /**
  * Lesson: Norms and regularization — norm properties, L2 vs L1, ridge (L2) and lasso (L1), choosing, scaling, other norms
@@ -22,6 +22,20 @@ const lesson = {
   ],
 
   sections: [
+    {
+      id: "big-picture",
+      title: "Norms: measuring size — and controlling it",
+      kicker: "From distances to regularization",
+      icon: Lightbulb,
+      blocks: [
+        { type: "p", text: "A **norm** measures a vector's size. **L2** is the straight-line (Euclidean) length; **L1** is the taxi-cab sum of absolute values. Norms give you distances between examples and, crucially, a way to measure how big a model's weights are." },
+        { type: "p", text: "**Regularization** adds a penalty on the weights' norm to the loss so models stay simple and generalize: **L2 (ridge)** shrinks all weights smoothly, **L1 (lasso)** pushes some to exactly zero and selects features." },
+        { type: "table", head: ["Phase", "How you'll use it"], rows: [["5 · Classical ML", "ridge, lasso and elastic net; distances in k-NN and k-means"], ["6 · Deep learning", "weight decay (L2), gradient clipping by norm"], ["8 · LLMs", "normalizing embeddings; L2 distance in vector search"], ["Interviews", "“L1 vs L2 regularization” — a classic"]] },
+        { type: "callout", tone: "tip", title: "Learn it fast", items: ["L2 = √(sum of squares); L1 = sum of absolute values.", "L2 punishes one big value; L1 charges every value proportionally.", "Ridge (L2) shrinks, rarely zeros; lasso (L1) zeros some weights.", "Strength λ is a hyperparameter — choose it by cross-validation."] },
+        { type: "callout", tone: "info", title: "Tips & tricks", items: ["Always standardize features before ridge/lasso — the penalty is unit-dependent.", "Don't penalize the intercept.", "Lasso picks one of a group of correlated features (unstably); elastic net is steadier.", "Weight decay in PyTorch optimizers is L2 regularization (`weight_decay=`).", "Clip gradients by norm (`clip_grad_norm_`) to stop exploding updates."] },
+        { type: "callout", tone: "interview", text: "“L1 vs L2 regularization?” → L2 adds the sum of squared weights and shrinks them smoothly (has a closed form); L1 adds the sum of absolute weights and drives some exactly to zero, doing feature selection." },
+      ],
+    },
     {
       id: "norms",
       title: "L2 and L1",
