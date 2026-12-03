@@ -43,10 +43,17 @@ import { useTopicAccess } from "@/lib/access";
 import { lessonCompletion, useTopicProgress } from "@/lib/progress";
 import { usePythonStatus } from "@/lib/python";
 import { cn } from "@/lib/utils";
+import { useFocusCard } from "@/lib/focus-mode";
 import { ComingSoon } from "./coming-soon";
 import { NotFound } from "./not-found";
 import { seoLesson } from "@/lib/seo";
 import { useSeo } from "@/lib/use-seo";
+
+/** A Card that takes part in focus mode (lib/focus-mode.js). */
+function FocusableCard({ focusId, className, ...props }) {
+  const focus = useFocusCard(focusId);
+  return <Card className={cn(focus.className, className)} {...focus.props} {...props} />;
+}
 
 function useActiveSection(ids) {
   const [active, setActive] = useState(ids[0]);
@@ -442,7 +449,7 @@ function Lesson({ phase, group, lesson }) {
         {/* Interview */}
         <TabsContent value="interview" className="mt-4">
           <div className="grid gap-4 lg:grid-cols-2">
-            <Card>
+            <FocusableCard focusId="interview-flashcards">
               <CardHeader>
                 <CardTitle className="text-base">Say it out loud</CardTitle>
                 <CardDescription>Answer each question aloud, then flip to compare with a strong answer.</CardDescription>
@@ -450,8 +457,8 @@ function Lesson({ phase, group, lesson }) {
               <CardContent>
                 <Flashcards cards={lesson.flashcards} />
               </CardContent>
-            </Card>
-            <Card>
+            </FocusableCard>
+            <FocusableCard focusId="interview-oneliners">
               <CardHeader>
                 <CardTitle className="text-base">One-liners that signal experience</CardTitle>
                 <CardDescription>Drop these naturally into answers — they show practical understanding, not memorized syntax.</CardDescription>
@@ -470,14 +477,14 @@ function Lesson({ phase, group, lesson }) {
                   ))}
                 </ul>
               </CardContent>
-            </Card>
+            </FocusableCard>
           </div>
         </TabsContent>
 
         {/* Cheat sheet */}
         <TabsContent value="cheatsheet" className="mt-4">
           <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
-            <Card>
+            <FocusableCard focusId="cheatsheet-code">
               <CardHeader>
                 <CardTitle className="text-base">Quick revision</CardTitle>
                 <CardDescription>The whole lesson in one runnable snippet.</CardDescription>
@@ -485,8 +492,8 @@ function Lesson({ phase, group, lesson }) {
               <CardContent>
                 {isSql ? <SqlRunner code={lesson.cheatsheet} title="cheatsheet.sql" /> : <CodeRunner code={lesson.cheatsheet} title="cheatsheet.py" />}
               </CardContent>
-            </Card>
-            <Card>
+            </FocusableCard>
+            <FocusableCard focusId="cheatsheet-resources">
               <CardHeader>
                 <CardTitle className="text-base">Resources</CardTitle>
                 <CardDescription>Hand-picked — no need to search around.</CardDescription>
@@ -512,7 +519,7 @@ function Lesson({ phase, group, lesson }) {
                   </div>
                 ))}
               </CardContent>
-            </Card>
+            </FocusableCard>
           </div>
         </TabsContent>
       </Tabs>

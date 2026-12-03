@@ -6,6 +6,8 @@ import { Sidebar } from "./sidebar";
 import { Header } from "./header";
 import { GuestProgressBanner } from "@/components/guest-progress-banner";
 import { cn } from "@/lib/utils";
+import { FocusOverlay } from "./focus-overlay";
+import { clearFocus } from "@/lib/focus-mode";
 
 function PageFallback() {
   return (
@@ -33,6 +35,10 @@ export function AppShell() {
   useEffect(() => {
     if (!hash) mainRef.current?.scrollTo({ top: 0 });
   }, [pathname, hash]);
+
+  useEffect(() => {
+    clearFocus();
+  }, [pathname]);
 
   const toggle = () =>
     setCollapsed((c) => {
@@ -76,6 +82,7 @@ export function AppShell() {
           </div>
         </main>
       </div>
+      <FocusOverlay />
     </div>
   );
 }

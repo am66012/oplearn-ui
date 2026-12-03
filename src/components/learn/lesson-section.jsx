@@ -26,6 +26,7 @@ import { AxisLab } from "./widgets/axis-lab";
 import { GroupByLab } from "./widgets/groupby-lab";
 import { MergeLab } from "./widgets/merge-lab";
 import { cn } from "@/lib/utils";
+import { useFocusCard } from "@/lib/focus-mode";
 
 const WIDGETS = {
   "operator-lab": OperatorLab,
@@ -129,8 +130,9 @@ function Block({ block, quizzes, onQuiz }) {
 
 export function LessonSection({ section, index, done, onToggleDone, next, onNext, quizzes, onQuiz }) {
   const Icon = section.icon;
+  const focus = useFocusCard(`section-${section.id}`);
   return (
-    <Card id={`section-${section.id}`} className="scroll-mt-6 overflow-hidden" data-testid={`section-${section.id}`}>
+    <Card id={`section-${section.id}`} className={cn("scroll-mt-6 overflow-hidden", focus.className)} data-testid={`section-${section.id}`} {...focus.props}>
       <div className="flex items-center gap-3 border-b border-border px-5 py-4 sm:px-6">
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
           {Icon ? <Icon className="h-5 w-5" weight="duotone" /> : index + 1}

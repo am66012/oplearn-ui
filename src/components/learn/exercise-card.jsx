@@ -27,6 +27,7 @@ function InstallingHint() {
 import { CodeEditor } from "./code-editor";
 import { RichText } from "./rich-text";
 import { cn } from "@/lib/utils";
+import { useFocusCard } from "@/lib/focus-mode";
 
 const LEVEL_VARIANT = { Easy: "success", Medium: "warning", Interview: "secondary" };
 
@@ -62,6 +63,7 @@ print("__AMJ_JSON__" + __json.dumps(__results))
 
 export function ExerciseCard({ exercise, index, passed, onPass }) {
   const [code, setCode] = useState(exercise.starter.trim() + "\n");
+  const focus = useFocusCard(`ex-${exercise.id}`);
   const [running, setRunning] = useState(false);
   const [results, setResults] = useState(null);
   const [runError, setRunError] = useState(null);
@@ -96,7 +98,7 @@ export function ExerciseCard({ exercise, index, passed, onPass }) {
   const allPass = results && passCount === results.length;
 
   return (
-    <div className="overflow-hidden rounded-xl border bg-card shadow-sm" data-testid={`exercise-${exercise.id}`} id={`ex-${exercise.id}`}>
+    <div className={cn("overflow-hidden rounded-xl border bg-card shadow-sm", focus.className)} data-testid={`exercise-${exercise.id}`} id={`ex-${exercise.id}`} {...focus.props}>
       <div className="flex flex-wrap items-center gap-2 border-b border-border px-4 py-3">
         <span className="flex h-6 w-6 items-center justify-center rounded-md bg-muted text-xs font-semibold text-muted-foreground ring-1 ring-border">
           {index + 1}

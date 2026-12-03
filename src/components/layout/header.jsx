@@ -43,7 +43,9 @@ import { resetProgress } from "@/lib/progress";
 import { useSyncStatus } from "@/lib/progress-sync";
 import { usePythonStatus } from "@/lib/python";
 import { HeaderSearch } from "./header-search";
+import { FocusSwitch } from "./focus-switch";
 import { cn } from "@/lib/utils";
+import { toggleFocusMode, useFocusMode } from "@/lib/focus-mode";
 
 const RUNTIME_LABEL = {
   idle: "Python idle",
@@ -103,6 +105,8 @@ export function Header({ onOpenMobileNav }) {
   // come back to the current page after signing in
   const authLink = (path) => (location.pathname === "/" || location.pathname.startsWith("/log") || location.pathname.startsWith("/reg") ? path : path + "?next=" + encodeURIComponent(location.pathname + location.search));
   const [confirmReset, setConfirmReset] = useState(false);
+  const focusMode = useFocusMode();
+  const onLesson = location.pathname.startsWith("/learn/");
 
   return (
     <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-3 border-b border-border bg-background/95 px-4 backdrop-blur supports-[backdrop-filter]:bg-background/80 sm:px-6">
@@ -119,6 +123,17 @@ export function Header({ onOpenMobileNav }) {
           </Link>
         </Button>
         <RuntimePill />
+        {onLesson && (
+          <FocusSwitch
+            checked={focusMode.enabled}
+            onCheckedChange={(on) => {
+              toggleFocusMode();
+              if (on) toast("Focus mode on", { description: "Click any card to focus it. Click it again (or press Esc) to release." });
+            }}
+            title={focusMode.enabled ? "Focus mode is on — click a card to focus it, click it again to release" : "Focus mode: click a card to dim everything else"}
+            data-testid="focus-mode-toggle"
+          />
+        )}
         <Button variant="ghost" size="icon" onClick={toggleMode} aria-label="Toggle dark mode" data-testid="theme-toggle">
           {mode === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
         </Button>
