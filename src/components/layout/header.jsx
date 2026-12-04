@@ -106,7 +106,8 @@ export function Header({ onOpenMobileNav }) {
   const authLink = (path) => (location.pathname === "/" || location.pathname.startsWith("/log") || location.pathname.startsWith("/reg") ? path : path + "?next=" + encodeURIComponent(location.pathname + location.search));
   const [confirmReset, setConfirmReset] = useState(false);
   const focusMode = useFocusMode();
-  const onLesson = location.pathname.startsWith("/learn/");
+  // only where there is something to focus (not on locked or loading lessons)
+  const onLesson = location.pathname.startsWith("/learn/") && focusMode.cards > 0;
 
   return (
     <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-3 border-b border-border bg-background/95 px-4 backdrop-blur supports-[backdrop-filter]:bg-background/80 sm:px-6">
@@ -128,7 +129,7 @@ export function Header({ onOpenMobileNav }) {
             checked={focusMode.enabled}
             onCheckedChange={(on) => {
               toggleFocusMode();
-              if (on) toast("Focus mode on", { description: "Click any card to focus it. Click it again (or press Esc) to release." });
+              if (on) toast("Focus mode on", { description: "The card you're reading is in focus. Click it again (or press Esc) to release, then click another card." });
             }}
             title={focusMode.enabled ? "Focus mode is on — click a card to focus it, click it again to release" : "Focus mode: click a card to dim everything else"}
             data-testid="focus-mode-toggle"

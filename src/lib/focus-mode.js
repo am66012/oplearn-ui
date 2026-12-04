@@ -3,13 +3,13 @@ import { useCallback, useEffect, useSyncExternalStore } from "react";
 /**
  * Focus mode — a frontend-only flag (saved in this browser).
  *
- * When it's on, clicking a lesson card focuses it: the card stays bright and everything else is tinted by
+ * Turning it on focuses the card in view; after that, clicking a lesson card focuses it: the card stays bright and everything else is tinted by
  * <FocusOverlay />. Clicking the focused card again (or the tint, or pressing Esc) clears the focus, and
  * another card can then be clicked.
  */
 const KEY = "oplearn-focus-mode";
 
-let state = { enabled: readEnabled(), focusedId: null };
+let state = { enabled: readEnabled(), focusedId: null, cards: 0 }; // cards = focusable cards on the page
 const listeners = new Set();
 
 function readEnabled() {
@@ -37,7 +37,18 @@ export function setFocusMode(enabled) {
   } catch {
     /* ignore — the flag just won't persist */
   }
-  set({ enabled, focusedId: null });
+  set({ enabled, focusedId: enabled ? cardInView() : null });
+}
+
+/** The card the reader is looking at: the first one whose body crosses the upper third of the screen. */
+function cardInView() {
+  if (typeof document === "undefined") return null;
+  const line = window.innerHeight / 3;
+  for (const el of document.querySelectorAll("[data-focus-card]")) {
+    const r = el.getBoundingClientRect();
+    if (r.height && r.bottom > line && r.top < window.innerHeight) return el.dataset.focusCard;
+  }
+  return null;
 }
 
 export const toggleFocusMode = () => setFocusMode(!state.enabled);
@@ -61,12 +72,10 @@ export function useFocusCard(id) {
   const focused = enabled && focusedId === id;
 
   // if the focused card unmounts (tab switch, navigation), drop the tint too
-  useEffect(
-    () => () => {
-      if (state.focusedId === id) set({ focusedId: null });
-    },
-    [id]
-  );
+  useEffect(() => {
+    set({ cards: state.cards + 1 });
+    return () => set({ cards: state.cards - 1, focusedId: state.focusedId === id ? null : state.focusedId });
+  }, [id]);
 
   const onClick = useCallback(
     (e) => {
