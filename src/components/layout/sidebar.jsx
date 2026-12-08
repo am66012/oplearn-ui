@@ -10,6 +10,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { useAuth } from "@/providers/auth-provider";
 import { isFreeTopic, useIsGuest } from "@/lib/access";
 import { cn } from "@/lib/utils";
+import { SpiralMark, Wordmark } from "@/components/brand/logo";
 
 
 function GroupLabel({ children, collapsed }) {
@@ -224,12 +225,10 @@ export function Sidebar({ collapsed = false, onToggleCollapse, onNavigate, class
         title="All learning paths"
         className={cn("flex h-16 shrink-0 items-center gap-2.5 border-b border-border px-4 hover:bg-muted/50", collapsed && "justify-center px-0")}
       >
-        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-primary font-heading text-sm font-bold text-primary-foreground">
-          O
-        </div>
+        <SpiralMark size={32} className="shrink-0" title="OPlearn" />
         {!collapsed && (
           <div className="min-w-0">
-            <div className="truncate font-heading text-sm font-bold leading-tight">OPlearn</div>
+            <Wordmark className="block truncate font-heading text-sm font-extrabold leading-tight tracking-tight" />
             <div className="truncate text-[11px] text-muted-foreground" data-testid="sidebar-path">
               {path?.title ?? "Learning"} path · switch
             </div>

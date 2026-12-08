@@ -195,7 +195,57 @@ const AI_PHASES = [
       },
     ],
   },
-  { id: "dsa", number: 3, title: "DSA", weeks: "1–8", icon: TreeStructure, summary: "Patterns and problems for coding rounds.", groups: [] },
+  {
+    id: "dsa",
+    number: 3,
+    title: "DSA",
+    weeks: "1–8",
+    icon: TreeStructure,
+    summary: "Patterns and problems for coding rounds.",
+    groups: [
+      {
+        title: "Arrays & hashing",
+        topics: [
+          { id: "dsa-arrays", title: "Arrays: prefix sums, Kadane & intervals", short: "Arrays", status: "ready", minutes: 45 },
+          { id: "dsa-strings", title: "Strings: anagrams, palindromes & encoding", short: "Strings", status: "ready", minutes: 40 },
+          { id: "dsa-hashmap-set", title: "Hash maps & sets", short: "Hash map / set", status: "ready", minutes: 40 },
+        ],
+      },
+      {
+        title: "Two pointers & sliding window",
+        topics: [
+          { id: "dsa-two-pointers", title: "Two pointers", short: "Two pointers", status: "ready", minutes: 45 },
+          { id: "dsa-sliding-window", title: "Sliding window", short: "Sliding window", status: "ready", minutes: 50 },
+        ],
+      },
+      {
+        title: "Binary search",
+        topics: [
+          { id: "dsa-binary-search", title: "Binary search", short: "Binary search", status: "ready", minutes: 45 },
+        ],
+      },
+      {
+        title: "Linked lists, stacks & queues",
+        topics: [
+          { id: "dsa-linked-lists", title: "Linked lists", short: "Linked lists", status: "ready", minutes: 40 },
+          { id: "dsa-stack-queue", title: "Stacks & queues", short: "Stack / queue", status: "ready", minutes: 40 },
+        ],
+      },
+      {
+        title: "Trees & graphs",
+        topics: [
+          { id: "dsa-trees", title: "Trees & binary search trees", short: "Trees", status: "ready", minutes: 50 },
+          { id: "dsa-graphs", title: "Graphs: BFS, DFS, topo sort & Dijkstra", short: "Graphs", status: "ready", minutes: 55 },
+        ],
+      },
+      {
+        title: "Dynamic programming",
+        topics: [
+          { id: "dsa-dynamic-programming", title: "Dynamic programming", short: "Dynamic programming", status: "ready", minutes: 60 },
+        ],
+      },
+    ],
+  },
   { id: "sql", number: 4, title: "SQL", weeks: "3–6", icon: Database, summary: "Joins, aggregations and window functions.", groups: [] },
   { id: "classical-ml", number: 5, title: "Classical ML", weeks: "5–8", icon: ChartLineUp, summary: "Regression, trees, ensembles and evaluation.", groups: [] },
   { id: "deep-learning", number: 6, title: "Deep Learning (PyTorch)", weeks: "9–14", icon: Brain, summary: "Tensors, autograd and training loops.", groups: [] },

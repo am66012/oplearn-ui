@@ -83,6 +83,18 @@ const LOADERS = {
   "stats-inference": () => import("./stats-inference"),
   "ml-ab-testing": () => import("./ml-ab-testing"),
   "math-practice": () => import("./math-practice"),
+  // Phase 3 · DSA
+  "dsa-arrays": () => import("./dsa-arrays"),
+  "dsa-strings": () => import("./dsa-strings"),
+  "dsa-hashmap-set": () => import("./dsa-hashmap-set"),
+  "dsa-two-pointers": () => import("./dsa-two-pointers"),
+  "dsa-sliding-window": () => import("./dsa-sliding-window"),
+  "dsa-binary-search": () => import("./dsa-binary-search"),
+  "dsa-linked-lists": () => import("./dsa-linked-lists"),
+  "dsa-stack-queue": () => import("./dsa-stack-queue"),
+  "dsa-trees": () => import("./dsa-trees"),
+  "dsa-graphs": () => import("./dsa-graphs"),
+  "dsa-dynamic-programming": () => import("./dsa-dynamic-programming"),
   "eda-project": () => import("./python-eda-project"),
   // Data Analyst path
   "analyst-role": () => import("./da-analyst-role"),

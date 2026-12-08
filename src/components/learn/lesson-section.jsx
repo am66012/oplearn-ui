@@ -80,6 +80,23 @@ function TableBlock({ head, rows }) {
   );
 }
 
+/** A static teaching diagram: an SVG string from content/diagrams.js (our own content, never user input). */
+function DiagramBlock({ svg, caption }) {
+  return (
+    <figure className="space-y-2">
+      <div
+        className="scrollbar-theme overflow-x-auto rounded-lg border bg-muted/30 p-4 [&_svg]:mx-auto [&_svg]:block [&_svg]:h-auto [&_svg]:max-w-none"
+        dangerouslySetInnerHTML={{ __html: svg }}
+      />
+      {caption && (
+        <figcaption className="text-center text-xs text-muted-foreground">
+          <RichText text={caption} />
+        </figcaption>
+      )}
+    </figure>
+  );
+}
+
 function Block({ block, quizzes, onQuiz }) {
   switch (block.type) {
     case "p":
@@ -123,6 +140,8 @@ function Block({ block, quizzes, onQuiz }) {
     }
     case "table":
       return <TableBlock {...block} />;
+    case "diagram":
+      return <DiagramBlock {...block} />;
     default:
       return null;
   }

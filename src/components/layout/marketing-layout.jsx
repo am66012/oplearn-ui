@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { SpiralMark, Wordmark } from "@/components/brand/logo";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { ArrowRight, List, Moon, Sun } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
@@ -17,10 +18,8 @@ const NAV = [
 function Brand() {
   return (
     <Link to="/" className="flex items-center gap-2.5" aria-label="OPlearn home">
-      <span className="flex h-8 w-8 items-center justify-center rounded-md bg-primary font-heading text-sm font-bold text-primary-foreground">O</span>
-      <span className="font-heading text-lg font-bold tracking-tight">
-        OP<span className="text-primary">learn</span>
-      </span>
+      <SpiralMark size={34} />
+      <Wordmark className="font-heading text-lg font-extrabold tracking-tight" />
     </Link>
   );
 }
